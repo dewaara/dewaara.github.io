@@ -2074,9 +2074,10 @@ DOCUMENT VIEWER DIALOG / MODAL STYLES
 }
 
 /*===== 4 steps booking setion =======*/
+/*===== 4 steps booking section =======*/
 
 .steps-section {
-  max-width: 1300px;
+  max-width: 1200px;
   width: 100%;
   margin: 0 auto;
   padding: 2rem 1.5rem;
@@ -2105,13 +2106,14 @@ DOCUMENT VIEWER DIALOG / MODAL STYLES
   line-height: 1.5;
   margin-bottom: 15px;
 }
+
 /* Stepper Bar (Desktop, Tablet & Mobile) */
 .stepper-bar {
   position: relative;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: center;
-  margin-bottom: clamp(18px, 2.5vw, 26px);
+  margin-bottom: clamp(18px, 2.5vw, 24px);
 }
 
 .stepper-line-bg {
@@ -2148,13 +2150,13 @@ DOCUMENT VIEWER DIALOG / MODAL STYLES
 }
 
 .step-circle {
-  width: clamp(34px, 4vw, 44px);
-  height: clamp(34px, 4vw, 44px);
+  width: clamp(34px, 3.6vw, 42px);
+  height: clamp(34px, 3.6vw, 42px);
   border-radius: 50%;
   background: var(--card-bg);
   border: 1.5px dashed var(--brand-dash);
   color: var(--purple-brand);
-  font-size: clamp(11px, 1.2vw, 13px);
+  font-size: clamp(11px, 1.15vw, 13px);
   font-weight: 700;
   display: inline-flex;
   align-items: center;
@@ -2206,11 +2208,12 @@ DOCUMENT VIEWER DIALOG / MODAL STYLES
   opacity: 0.9;
 }
 
-/* Desktop: 4-Column Static Grid */
+/* Desktop: 4-Column Compact Grid (Matched to App Screenshot card width) */
 .steps-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(14px, 1.8vw, 22px);
+  grid-template-columns: repeat(4, minmax(0, 245px));
+  justify-content: center;
+  gap: clamp(14px, 1.6vw, 20px);
   align-items: stretch;
 }
 
@@ -2221,8 +2224,8 @@ DOCUMENT VIEWER DIALOG / MODAL STYLES
   background: var(--card-bg);
   border-radius: 22px;
   border: 1.5px solid var(--glass-border);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.06);
-  padding: 20px 14px 0;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.06);
+  padding: 16px 10px 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -2233,26 +2236,26 @@ DOCUMENT VIEWER DIALOG / MODAL STYLES
 }
 
 body.dark-theme .step-card {
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
 }
 
 .step-card.active {
   border-color: var(--purple-brand);
-  box-shadow: 0 16px 36px var(--brand-soft);
+  box-shadow: 0 14px 32px var(--brand-soft);
 }
 
 /* Icon Bubble + Automatic & Hover Outer Ring */
 .step-icon-bubble {
-  width: clamp(50px, 4.6vw, 58px);
-  height: clamp(50px, 4.6vw, 58px);
+  width: clamp(46px, 4.2vw, 52px);
+  height: clamp(46px, 4.2vw, 52px);
   border-radius: 50%;
   background: var(--brand-soft);
   color: var(--purple-brand);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: clamp(18px, 1.6vw, 21px);
-  margin-bottom: 10px;
+  font-size: clamp(17px, 1.5vw, 19px);
+  margin-bottom: 8px;
   flex-shrink: 0;
   position: relative;
   overflow: visible;
@@ -2277,12 +2280,10 @@ body.dark-theme .step-card {
   box-shadow: 0 0 0 5px var(--brand-soft);
 }
 
-/* Default automatic ring on active card icon */
 .step-card.active .step-icon-bubble::after {
   animation: iconOuterRing 1.3s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
-/* Stronger / faster ring on hover */
 .step-icon-bubble:hover,
 .step-card:hover .step-icon-bubble {
   transform: translateY(-2px);
@@ -2323,23 +2324,23 @@ body.dark-theme .step-card {
 }
 
 .step-card h3 {
-  font-size: clamp(15px, 1.35vw, 17px);
+  font-size: 15px;
   font-weight: 700;
   color: var(--text-primary);
   margin-bottom: 4px;
 }
 
 .step-card p {
-  font-size: 12.5px;
+  font-size: 12px;
   color: var(--text-secondary);
-  line-height: 1.42;
-  margin-bottom: 12px;
+  line-height: 1.4;
+  margin-bottom: 10px;
 }
 
-/* Clean Local Screenshot Container (No Default Phone Frame) */
+/* Half Screenshot + Bottom Curved Frame (Matched to App Screenshot Height) */
 .screenshot-frame {
-  width: calc(100% - 24px);
-  height: clamp(290px, 28vw, 360px);
+  width: calc(100% - 16px);
+  height: clamp(235px, 23vw, 275px);
   border: none;
   border-radius: 16px 16px 20px 20px;
   background: transparent;
@@ -2374,12 +2375,12 @@ body.dark-theme .step-card {
   position: absolute;
   top: 10px;
   right: 10px;
-  width: 30px;
-  height: 30px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   background: rgba(17, 18, 23, 0.78);
   color: #ffffff;
-  font-size: 12px;
+  font-size: 11px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2515,7 +2516,7 @@ body.dark-theme .step-card {
   justify-content: center;
 }
 
-/* Flexible Tablet & Mobile Horizontal Snap Row */
+/* Tablet & Mobile Horizontal Snap Row (Matched to App Screenshot Compact Size) */
 @media (max-width: 1024px) {
   .swipe-hint,
   .mobile-dots {
@@ -2525,11 +2526,12 @@ body.dark-theme .step-card {
   .steps-grid {
     display: flex;
     flex-direction: row;
-    gap: clamp(12px, 2.5vw, 20px);
+    justify-content: flex-start;
+    gap: 14px;
     overflow-x: auto;
     scroll-snap-type: x proximity;
     scroll-padding-inline: clamp(16px, 8vw, 64px);
-    padding: 14px clamp(16px, 8vw, 64px) 14px;
+    padding: 12px clamp(16px, 8vw, 64px) 12px;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
   }
@@ -2539,13 +2541,13 @@ body.dark-theme .step-card {
   }
 
   .step-card {
-    flex: 0 0 clamp(250px, 56vw, 340px);
+    flex: 0 0 235px;
     scroll-snap-align: center;
-    padding: 20px 14px 0;
+    padding: 16px 10px 0;
   }
 
   .screenshot-frame {
-    height: clamp(280px, 46vw, 350px);
+    height: 255px;
   }
 }
 
@@ -2556,12 +2558,12 @@ body.dark-theme .step-card {
   }
 
   .step-card {
-    flex: 0 0 min(84vw, 320px);
-    padding: 18px 12px 0;
+    flex: 0 0 235px;
+    padding: 16px 10px 0;
   }
 
   .screenshot-frame {
-    height: 310px;
+    height: 245px;
   }
 }
 
@@ -2574,6 +2576,7 @@ body.dark-theme .step-card {
     transition: none;
   }
 }
+
 /* ==========================================
    APP SCREENSHORT SECTION (ORGANIZED)
 ========================================== */
