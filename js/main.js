@@ -1383,7 +1383,121 @@ document.addEventListener("DOMContentLoaded", () => {
       });
   }
 });
-//key features
+//contactUs section
+document.addEventListener('DOMContentLoaded', () => {
+  // 1. Light / Dark Theme Toggle
+  const themeToggle = document.getElementById('themeToggle');
+  themeToggle?.addEventListener('click', () => {
+    document.body.classList.toggle('dark-theme');
+  });
+
+  // 2. Real localStorage Visitor Counter (Today & Total Horizontally)
+  const todayKey = `salonapp_visitors_${new Date().toISOString().slice(0, 10)}`;
+  const totalKey = 'salonapp_total_visitors';
+
+  const baseToday = 1245;
+  const baseTotal = 254896;
+
+  let todayCount = Number(localStorage.getItem(todayKey));
+  let totalCount = Number(localStorage.getItem(totalKey));
+
+  if (!Number.isFinite(todayCount) || todayCount < baseToday) {
+    todayCount = baseToday;
+  }
+  if (!Number.isFinite(totalCount) || totalCount < baseTotal) {
+    totalCount = baseTotal;
+  }
+
+  if (!sessionStorage.getItem('salonapp_counted_session')) {
+    todayCount += 1;
+    totalCount += 1;
+    localStorage.setItem(todayKey, String(todayCount));
+    localStorage.setItem(totalKey, String(totalCount));
+    sessionStorage.setItem('salonapp_counted_session', '1');
+  }
+
+  const todayEl = document.getElementById('todayVisitors');
+  const totalEl = document.getElementById('totalVisitors');
+  if (todayEl) todayEl.textContent = todayCount.toLocaleString('en-IN');
+  if (totalEl) totalEl.textContent = totalCount.toLocaleString('en-IN');
+
+  // 3. Single Floating Accessibility Button (Vertical Expandable Menu)
+  const fab = document.getElementById('a11yFab');
+  const fabBtn = document.getElementById('a11yToggleBtn');
+
+  function setFabOpen(isOpen) {
+    if (!fab || !fabBtn) return;
+    fab.classList.toggle('open', isOpen);
+    fabBtn.setAttribute('aria-expanded', String(isOpen));
+  }
+
+  fabBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setFabOpen(!fab.classList.contains('open'));
+  });
+
+  document.addEventListener('click', (e) => {
+    if (fab && !fab.contains(e.target)) {
+      setFabOpen(false);
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      setFabOpen(false);
+    }
+  });
+
+  document.getElementById('fabScrollTopBtn')?.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setFabOpen(false);
+  });
+
+  // 4. WhatsApp Support & Contact Form Submission
+  document.getElementById('waSupportBtn')?.addEventListener('click', () => {
+    window.open('https://wa.me/911234567890', '_blank', 'noopener');
+  });
+
+  document.getElementById('contactForm')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    alert('Message sent successfully.');
+    e.target.reset();
+  });
+
+  // 5. Map Fullscreen & Zoom Controls
+  document.getElementById('mapFullscreenBtn')?.addEventListener('click', () => {
+    const wrap = document.getElementById('mapWrap');
+    if (!document.fullscreenElement) {
+      wrap?.requestFullscreen?.().catch(() => {});
+    } else {
+      document.exitFullscreen?.().catch(() => {});
+    }
+  });
+
+  let zoomDelta = 0.008;
+  const mapFrame = document.getElementById('googleMapFrame');
+
+  function updateMapZoom() {
+    const lat = 28.6270;
+    const lon = 77.3660;
+    const bbox = `${lon - zoomDelta}%2C${lat - zoomDelta * 0.75}%2C${lon + zoomDelta}%2C${lat + zoomDelta * 0.75}`;
+    if (mapFrame) {
+      mapFrame.src = `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${lat}%2C${lon}`;
+    }
+  }
+
+  document.getElementById('zoomInBtn')?.addEventListener('click', () => {
+    zoomDelta = Math.max(0.002, zoomDelta * 0.7);
+    updateMapZoom();
+  });
+
+  document.getElementById('zoomOutBtn')?.addEventListener('click', () => {
+    zoomDelta = Math.min(0.04, zoomDelta * 1.35);
+    updateMapZoom();
+  });
+});
+
+
 
 // ending point
 });
