@@ -897,7 +897,264 @@ CERTIFICATES & DOCUMENTS SECTION
   </div>
 </div>
 </section>
+<!-- contactUs section start -->
+ <!-- Contact Section -->
+  <section class="contact-section" id="contact">
+    <div class="bg-dots dots-left"></div>
+    <div class="bg-dots dots-right"></div>
 
+    <div class="contact-header">
+      <h1>Contact <span>Us</span></h1>
+      <div class="title-divider">
+        <span class="bar"></span>
+        <span class="dot"></span>
+      </div>
+      <p>We'd love to hear from you! Reach out to us for any queries, partnerships or support.</p>
+    </div>
+
+    <div class="contact-card">
+      <!-- 1. Top Full-Width Info Section (Left: 4 Contact Items | Right: Rectangular QR Card | Bottom: Full-Width Support Box) -->
+      <div class="contact-info-col">
+        <div class="info-top-split">
+          <!-- Left: Contact Details -->
+          <div class="info-list">
+            <div class="info-item">
+              <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
+              <div class="info-text">
+                <h4>Phone</h4>
+                <p>+91 12345 67890</p>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <div class="info-icon"><i class="fa-regular fa-envelope"></i></div>
+              <div class="info-text">
+                <h4>Email</h4>
+                <p>support@salonapp.com</p>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+              <div class="info-text">
+                <h4>Address</h4>
+                <p>123, Tech Park, Sector 62,<br />Noida, Uttar Pradesh, India</p>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <div class="info-icon"><i class="fa-regular fa-clock"></i></div>
+              <div class="info-text">
+                <h4>Working Hours</h4>
+                <p>Mon - Sat (10:00 AM - 7:00 PM)</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Rectangular QR Card (Visible on Tablet & Desktop, Hidden on Mobile) -->
+          <div class="qr-rect-card" aria-label="Scan QR Code for Instant WhatsApp Support">
+            <div class="qr-left-box">
+              <svg viewBox="0 0 100 100" width="110" height="110" role="img" aria-label="SalonApp WhatsApp QR Code">
+                <rect width="100" height="100" rx="8" fill="#ffffff"/>
+                <path fill="#1a1a1a" d="M10 10h26v26H10V10zm5 5v16h16V15H15zm4 4h8v8h-8v-8zm45-9h26v26H64V10zm5 5v16h16V15H69zm4 4h8v8h-8v-8zM10 64h26v26H10V64zm5 5v16h16V69H15zm4 4h8v8h-8v-8zm25-58h6v6h-6v-6zm6 6h6v6h-6v-6zm-6 6h6v6h-6v-6zm12 6h6v6h-6v-6zM10 44h6v6h-6v-6zm12 0h12v6H22v-6zm18 0h6v12h-6V44zm12 6h12v6H52v-6zm18-6h6v6h-6v-6zm12 0h8v6h-8v-6zm-42 18h6v12h-6V62zm12 6h6v6h-6v-6zm6 6h6v6h-6v-6zm12-12h6v6h-6v-6zm6 6h8v6h-8v-6zm-12 12h12v6H64v-6zm18 0h8v6h-8v-6z"/>
+              </svg>
+            </div>
+            <div class="qr-right-text">
+              <span class="qr-badge"><i class="fa-solid fa-qrcode"></i> Instant Connect</span>
+              <h5>Scan QR for Quick Support</h5>
+              <p>Point your phone camera at the QR code to start an instant WhatsApp chat.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Full-Width Immediate Support Card -->
+        <div class="support-box">
+          <div class="support-head">
+            <i class="fa-solid fa-headset"></i>
+            <div>
+              <h5>Need Immediate Support?</h5>
+              <p>Chat with our support team on WhatsApp.</p>
+            </div>
+          </div>
+          <button type="button" class="whatsapp-btn" id="waSupportBtn">
+            <i class="fa-brands fa-whatsapp"></i>
+            <span>Chat on WhatsApp</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 2. Bottom-Left Message Form -->
+      <form class="contact-form-col" id="contactForm">
+        <div>
+          <div class="form-grid-2">
+            <input type="text" class="form-control" placeholder="Your Name" required />
+            <input type="email" class="form-control" placeholder="Email Address" required />
+          </div>
+          <div class="form-grid-2">
+            <input type="tel" class="form-control" placeholder="Phone Number" />
+            <input type="text" class="form-control" placeholder="Subject" />
+          </div>
+          <textarea class="form-textarea" placeholder="Your Message" required></textarea>
+        </div>
+
+        <div>
+          <button type="submit" class="submit-btn">
+            <span>Send Message</span>
+            <i class="fa-solid fa-paper-plane"></i>
+          </button>
+          <div class="privacy-note">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>Your information is safe with us.</span>
+          </div>
+        </div>
+      </form>
+
+      <!-- 3. Bottom-Right Map -->
+      <div class="contact-map-col">
+        <div class="map-frame-wrap" id="mapWrap">
+          <div class="map-floating-card">
+            <strong>123, Tech Park, Sector 62</strong>
+            <span>Noida, Uttar Pradesh 201309</span>
+            <a href="https://maps.google.com/?q=Sector+62+Noida+Uttar+Pradesh" target="_blank" rel="noopener">View larger map</a>
+          </div>
+
+          <button type="button" class="map-fullscreen-btn" id="mapFullscreenBtn" aria-label="Fullscreen map">
+            <i class="fa-solid fa-expand"></i>
+          </button>
+
+          <iframe
+            id="googleMapFrame"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=77.3560%2C28.6190%2C77.3760%2C28.6340&layer=mapnik&marker=28.6270%2C77.3660"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="123, Tech Park, Sector 62, Noida Map"
+          ></iframe>
+
+          <div class="map-zoom-controls">
+            <button type="button" id="zoomInBtn" aria-label="Zoom in">+</button>
+            <button type="button" id="zoomOutBtn" aria-label="Zoom out">−</button>
+          </div>
+
+          <div class="map-footer-bar">
+            <span>Keyboard shortcuts</span>
+            <span>Map data ©2024</span>
+            <span>Terms</span>
+            <span>Report a map error</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Single Floating Accessibility Button -->
+  <div class="a11y-fab-wrapper" id="a11yFab">
+    <button
+      type="button"
+      class="a11y-main-btn"
+      id="a11yToggleBtn"
+      aria-expanded="false"
+      aria-controls="a11yMenu"
+      aria-label="Accessibility Menu"
+    >
+      <i class="fa-solid fa-universal-access"></i>
+    </button>
+
+    <div class="a11y-menu" id="a11yMenu" role="menu">
+      <a
+        href="https://wa.me/911234567890"
+        target="_blank"
+        rel="noopener"
+        class="a11y-action-btn"
+        data-label="WhatsApp"
+        aria-label="Chat on WhatsApp"
+      >
+        <i class="fa-brands fa-whatsapp"></i>
+      </a>
+      <a
+        href="mailto:support@salonapp.com"
+        class="a11y-action-btn"
+        data-label="Email Us"
+        aria-label="Email Us"
+      >
+        <i class="fa-solid fa-envelope"></i>
+      </a>
+      <button
+        type="button"
+        class="a11y-action-btn"
+        id="fabScrollTopBtn"
+        data-label="Scroll to Top"
+        aria-label="Scroll to Top"
+      >
+        <i class="fa-solid fa-arrow-up"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-about">
+        <div class="footer-brand">
+          <span class="footer-brand-icon"><i class="fa-solid fa-scissors"></i></span>
+          <span class="footer-brand-name">SalonApp</span>
+        </div>
+        <p>India's most trusted salon booking platform for customers &amp; salon owners.</p>
+        <div class="social-row">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">Features</a></li>
+          <li><a href="#">Pricing</a></li>
+          <li><a href="#">Become a Partner</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>For Salons</h4>
+        <ul>
+          <li><a href="#">Register Your Salon</a></li>
+          <li><a href="#">Salon Dashboard</a></li>
+          <li><a href="#">Partner Benefits</a></li>
+          <li><a href="#">Resources</a></li>
+          <li><a href="#">Support</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col footer-col-legal">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms &amp; Conditions</a></li>
+          <li><a href="#">Refund Policy</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© Copyright 2020 - 2027 Dewaara Inc., All rights reserved.</span>
+
+      <div class="visitors-horizontal" aria-label="Visitor Statistics">
+        <span class="visitor-stat">
+          Today's Visitors: <strong id="todayVisitors">0</strong>
+        </span>
+        <span class="visitor-stat">
+          Total Visitors: <strong id="totalVisitors">0</strong>
+        </span>
+      </div>
+    </div>
+  </footer>
+ <!-- contactUs section end -->
+            
             
  <!-- end.. -->
 
