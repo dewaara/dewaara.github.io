@@ -402,6 +402,7 @@ window.addEventListener(
 // key features sections start
 // key features sections
 (() => {
+  const kfSection = document.getElementById('features');
   const kfTrack = document.getElementById('carouselTrack');
   const kfStage = document.getElementById('carouselStage');
   const kfDotsWrap = document.getElementById('paginationDots');
@@ -457,13 +458,14 @@ window.addEventListener(
     desc: 'Our support team is available 24x7 to assist customers and barbers with any technical issues.'
   }
 ];
-
-  const kfTotal = kfFeatures.length;
+const kfTotal = kfFeatures.length;
   const KF_AUTO_DELAY = 2600;
   const KF_SLIDE_DURATION = 650;
 
   let kfCurrentPos = kfTotal + 2;
   let kfIsTransitioning = false;
+  let kfInView = false;
+  let kfIsHovered = false;
   let kfTimer = null;
   let kfFallbackTimer = null;
   let kfTouchStartX = 0;
@@ -528,7 +530,8 @@ window.addEventListener(
         void dot.offsetWidth;
         dot.classList.add('active');
         if (bar) {
-          bar.style.animation = animateProgress ? `dotFill ${KF_AUTO_DELAY}ms linear forwards` : 'none';
+          const shouldAnimate = animateProgress && kfInView && !document.hidden;
+          bar.style.animation = shouldAnimate ? `dotFill ${KF_AUTO_DELAY}ms linear forwards` : 'none';
         }
       }
     });
@@ -596,6 +599,7 @@ window.addEventListener(
 
   function kfStartAuto() {
     kfStopAuto();
+    if (!kfInView || kfIsHovered || document.hidden) return;
     kfTimer = setInterval(kfNext, KF_AUTO_DELAY);
   }
 
@@ -610,8 +614,15 @@ window.addEventListener(
   kfNextBtn?.addEventListener('click', () => { kfNext(); kfRestartAuto(); });
   kfPrevBtn?.addEventListener('click', () => { kfPrev(); kfRestartAuto(); });
 
-  kfStage.addEventListener('mouseenter', kfStopAuto);
-  kfStage.addEventListener('mouseleave', kfStartAuto);
+  kfStage.addEventListener('mouseenter', () => {
+    kfIsHovered = true;
+    kfStopAuto();
+  });
+
+  kfStage.addEventListener('mouseleave', () => {
+    kfIsHovered = false;
+    kfStartAuto();
+  });
 
   kfStage.addEventListener('touchstart', (e) => {
     kfTouchStartX = e.changedTouches[0].screenX;
@@ -625,8 +636,13 @@ window.addEventListener(
   }, { passive: true });
 
   document.addEventListener('keydown', (e) => {
-    const modalOpen = document.getElementById('lightboxOverlay')?.classList.contains('open')
-      || document.getElementById('videoModal')?.style.display === 'flex';
+    if (!kfInView) return;
+    const modalOpen =
+      document.getElementById('lightboxOverlay')?.classList.contains('open') ||
+      document.getElementById('ssModal')?.classList.contains('open') ||
+      document.getElementById('certificateModel')?.classList.contains('show') ||
+      document.getElementById('videoModal')?.classList.contains('is-open') ||
+      document.getElementById('videoModal')?.style.display === 'flex';
     if (modalOpen) return;
     if (e.key === 'ArrowRight') { kfNext(); kfRestartAuto(); }
     if (e.key === 'ArrowLeft') { kfPrev(); kfRestartAuto(); }
@@ -641,7 +657,28 @@ window.addEventListener(
   kfBuildCards();
   kfBuildDots();
   kfRender(false);
-  kfStartAuto();
+
+  if (kfSection && 'IntersectionObserver' in window) {
+    const kfObserver = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        kfInView = Boolean(entry && entry.isIntersecting);
+        kfSection.classList.toggle('in-view', kfInView);
+        if (kfInView) {
+          kfUpdateDots(true);
+          kfStartAuto();
+        } else {
+          kfStopAuto();
+        }
+      },
+      { threshold: 0.25 }
+    );
+    kfObserver.observe(kfSection);
+  } else {
+    kfInView = true;
+    kfSection?.classList.add('in-view');
+    kfStartAuto();
+  }
 })();
 // key features section end
 // 4 steps booking step 
@@ -1383,6 +1420,252 @@ document.addEventListener("DOMContentLoaded", () => {
       });
   }
 });
+//bussiness partner section start
+/* ======================================
+   BUSINESS PARTNERSHIP TESTIMONIALS
+   Slow Right-to-Left Infinite Auto-Slide
+====================================== */
+(() => {
+  const bpTrack = document.getElementById('bpTrack');
+  const bpViewport = document.getElementById('bpViewport');
+  const bpPrevBtn = document.getElementById('bpPrevBtn');
+  const bpNextBtn = document.getElementById('bpNextBtn');
+
+  if (!bpTrack) return;
+
+  const bpReviews = [
+    {
+      name: 'Rohit Verma',
+      role: 'Salon Owner, Delhi',
+      avatar: './img/1.jpg',
+      text: 'SalonApp ne hamare business ko next level pe le gaya. Online bookings se revenue double ho gaya!'
+    },
+    {
+      name: 'Neha Singh',
+      role: 'Salon Owner, Lucknow',
+      avatar: './img/2.jpg',
+      text: 'Dashboard bahut easy hai aur customer management ekdum perfect.'
+    },
+    {
+      name: 'Ankit Gupta',
+      role: 'Business Partner',
+      avatar: './img/3.jpg',
+      text: 'SalonApp ek scalable platform hai. Great team, great vision!'
+    },
+    {
+      name: 'Sita Kumari',
+      role: 'Salon Owner, Jaipur',
+      avatar: './img/4.jpg',
+      text: 'Live queue aur smart reminders se walk-in customers ka waiting time kaafi kam ho gaya.'
+    }
+  ];
+
+  const bpTotal = bpReviews.length;
+  const BP_AUTO_DELAY = 3200;
+  const BP_SLIDE_MS = 900;
+
+  let bpIndex = bpTotal;
+  let bpIsMoving = false;
+  let bpAutoTimer = null;
+  let bpFallbackTimer = null;
+  let bpTouchStartX = 0;
+
+  function bpRenderCards() {
+    const loopItems = [...bpReviews, ...bpReviews, ...bpReviews];
+    bpTrack.innerHTML = loopItems.map((item) => `
+      <div class="bp-testimonial-card">
+        <div class="bp-person">
+          <img src="${item.avatar}" alt="${item.name}" loading="lazy" />
+          <div>
+            <h4>${item.name}</h4>
+            <span>${item.role}</span>
+          </div>
+        </div>
+        <p>${item.text}</p>
+        <div class="bp-stars">
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function bpStepWidth() {
+    const firstCard = bpTrack.children[0];
+    if (!firstCard) return 0;
+    const gap = parseFloat(getComputedStyle(bpTrack).gap) || 20;
+    return firstCard.getBoundingClientRect().width + gap;
+  }
+
+  function bpRender(animate = true) {
+    const step = bpStepWidth();
+    if (!step) return;
+    bpTrack.style.transition = animate
+      ? `transform ${BP_SLIDE_MS}ms cubic-bezier(0.25, 0.8, 0.25, 1)`
+      : 'none';
+    bpTrack.style.transform = `translateX(${-bpIndex * step}px)`;
+  }
+
+  function bpFinishSlide() {
+    if (bpFallbackTimer) {
+      clearTimeout(bpFallbackTimer);
+      bpFallbackTimer = null;
+    }
+    bpIsMoving = false;
+
+    if (bpIndex >= bpTotal * 2) {
+      bpIndex -= bpTotal;
+      bpRender(false);
+    } else if (bpIndex < bpTotal) {
+      bpIndex += bpTotal;
+      bpRender(false);
+    }
+  }
+
+  function bpScheduleFallback() {
+    if (bpFallbackTimer) clearTimeout(bpFallbackTimer);
+    bpFallbackTimer = setTimeout(bpFinishSlide, BP_SLIDE_MS + 120);
+  }
+
+  function bpSlideRightToLeft() {
+    if (bpIsMoving) return;
+    bpIsMoving = true;
+    bpIndex += 1;
+    bpRender(true);
+    bpScheduleFallback();
+  }
+
+  function bpSlideLeftToRight() {
+    if (bpIsMoving) return;
+    bpIsMoving = true;
+    bpIndex -= 1;
+    bpRender(true);
+    bpScheduleFallback();
+  }
+
+  function bpStopAuto() {
+    if (bpAutoTimer) {
+      clearInterval(bpAutoTimer);
+      bpAutoTimer = null;
+    }
+  }
+
+  function bpStartAuto() {
+    bpStopAuto();
+    bpAutoTimer = setInterval(bpSlideRightToLeft, BP_AUTO_DELAY);
+  }
+
+  bpTrack.addEventListener('transitionend', (e) => {
+    if (e.target === bpTrack && e.propertyName === 'transform') {
+      bpFinishSlide();
+    }
+  });
+
+  bpNextBtn?.addEventListener('click', () => {
+    bpSlideRightToLeft();
+    bpStartAuto();
+  });
+
+  bpPrevBtn?.addEventListener('click', () => {
+    bpSlideLeftToRight();
+    bpStartAuto();
+  });
+
+  bpViewport?.addEventListener('mouseenter', bpStopAuto);
+  bpViewport?.addEventListener('mouseleave', bpStartAuto);
+
+  bpViewport?.addEventListener('touchstart', (e) => {
+    bpTouchStartX = e.changedTouches[0].screenX;
+    bpStopAuto();
+  }, { passive: true });
+
+  bpViewport?.addEventListener('touchend', (e) => {
+    const diff = bpTouchStartX - e.changedTouches[0].screenX;
+    if (Math.abs(diff) > 40) {
+      diff > 0 ? bpSlideRightToLeft() : bpSlideLeftToRight();
+    }
+    bpStartAuto();
+  }, { passive: true });
+
+  document.addEventListener('visibilitychange', () => {
+    document.hidden ? bpStopAuto() : bpStartAuto();
+  });
+
+  window.addEventListener('resize', () => bpRender(false));
+
+  bpRenderCards();
+  bpRender(false);
+  bpStartAuto();
+})();
+// bussiness partner section end
+// FAQ section start
+/* ======================================
+   FAQ ACCORDION INTERACTION
+====================================== */
+(() => {
+  const faqAccordion = document.getElementById('faqAccordion');
+  if (!faqAccordion) return;
+
+  const faqItems = faqAccordion.querySelectorAll('.faq-item');
+
+  function closeFaqItem(item) {
+    item.classList.remove('active');
+    const btn = item.querySelector('.faq-question');
+    const icon = item.querySelector('.faq-toggle-icon i');
+    const answer = item.querySelector('.faq-answer');
+
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+    if (icon) {
+      icon.classList.remove('fa-minus');
+      icon.classList.add('fa-plus');
+    }
+    if (answer) answer.style.maxHeight = null;
+  }
+
+  function openFaqItem(item) {
+    item.classList.add('active');
+    const btn = item.querySelector('.faq-question');
+    const icon = item.querySelector('.faq-toggle-icon i');
+    const answer = item.querySelector('.faq-answer');
+
+    if (btn) btn.setAttribute('aria-expanded', 'true');
+    if (icon) {
+      icon.classList.remove('fa-plus');
+      icon.classList.add('fa-minus');
+    }
+    if (answer) answer.style.maxHeight = `${answer.scrollHeight}px`;
+  }
+
+  faqItems.forEach((item) => {
+    const trigger = item.querySelector('.faq-question');
+    if (!trigger) return;
+
+    trigger.addEventListener('click', () => {
+      const isCurrentlyOpen = item.classList.contains('active');
+
+      faqItems.forEach((otherItem) => {
+        if (otherItem !== item) closeFaqItem(otherItem);
+      });
+
+      if (isCurrentlyOpen) {
+        closeFaqItem(item);
+      } else {
+        openFaqItem(item);
+      }
+    });
+  });
+
+  window.addEventListener('resize', () => {
+    const activeAnswer = faqAccordion.querySelector('.faq-item.active .faq-answer');
+    if (activeAnswer) {
+      activeAnswer.style.maxHeight = `${activeAnswer.scrollHeight}px`;
+    }
+  });
+})();
+// FAQ section end
 //contactUs section
 document.addEventListener('DOMContentLoaded', () => {
   // 1. Light / Dark Theme Toggle
@@ -1496,8 +1779,6 @@ document.addEventListener('DOMContentLoaded', () => {
     updateMapZoom();
   });
 });
-
-
 
 // ending point
 });
