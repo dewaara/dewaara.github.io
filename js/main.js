@@ -1779,6 +1779,41 @@ document.addEventListener('DOMContentLoaded', () => {
     updateMapZoom();
   });
 });
+const fab = document.getElementById('a11yFab');
+const fabBtn = document.getElementById('a11yToggleBtn');
+const a11yPlayDemoBtn = document.getElementById('a11yPlayDemoBtn');
 
+function setFabOpen(isOpen) {
+  if (!fab || !fabBtn) return;
+  fab.classList.toggle('open', isOpen);
+  fabBtn.setAttribute('aria-expanded', String(isOpen));
+}
+
+fabBtn?.addEventListener('click', (e) => {
+  e.stopPropagation();
+  const nextState = !fab.classList.contains('open');
+  setFabOpen(nextState);
+});
+
+a11yPlayDemoBtn?.addEventListener('click', () => {
+  setFabOpen(false);
+  if (typeof openVideoModal === 'function') {
+    openVideoModal();
+  } else {
+    document.getElementById('floatPlayDemoBtn')?.click();
+  }
+});
+
+document.addEventListener('click', (e) => {
+  if (fab && !fab.contains(e.target)) {
+    setFabOpen(false);
+  }
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    setFabOpen(false);
+  }
+});
 // ending point
 });
