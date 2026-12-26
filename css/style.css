@@ -4516,14 +4516,14 @@ body.dark-theme .a11y-action-btn.is-demo {
     margin: 2px 0 0;
   }
   .glass-effect {
-    padding: 0.65rem 0.65rem;
-    gap: 0.25rem;
+    justify-content: flex-start;
+    gap: 0.35rem;
   }
 
   .logo {
-    gap: 0.3rem;
-    flex-shrink: 1;
+    flex: 0 1 auto;
     min-width: 0;
+    margin-right: 0;
   }
 
   .logo-img {
@@ -4538,13 +4538,10 @@ body.dark-theme .a11y-action-btn.is-demo {
   }
 
   .header-right {
-    display: flex;
-    align-items: center;
+    margin-left: 0;
+    flex: 1 1 auto;
     justify-content: flex-end;
     gap: 0.22rem;
-    margin-left: auto;
-    margin-right: 0.15rem; /* halka sa left shift feel */
-    flex-shrink: 0;
   }
 
   .btn-admin {
