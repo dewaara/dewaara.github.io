@@ -45,11 +45,7 @@
         <button type="button" onclick="zoomOut()" title="Zoom Out"><i class="fas fa-minus"></i></button>
         <button type="button" onclick="toggleFullscreen()" title="Fullscreen"><i class="fas fa-expand"></i></button>
       </div>
-
     </div>
-
-
-
     </div>
 </div>
   
@@ -128,7 +124,7 @@ function openCertificate(file,title){
     <span class="logo-text">SalonApp</span>
   </div>
 
-    <nav id="desktopNav" aria-label="Desktop Navigation">
+ <nav id="desktopNav" aria-label="Desktop Navigation">
     <a href="#home" class="active">Home</a>
     <a href="#certificates">Certificates</a>
     <a href="#features">Features</a>
@@ -139,7 +135,6 @@ function openCertificate(file,title){
     <a href="#faq">FAQ</a>
     <a href="#contact">Contact</a>
   </nav>
-
 
   <div class="header-right">
     <button class="btn-admin">
@@ -168,7 +163,7 @@ function openCertificate(file,title){
     </button>
   </div>
 
-    <nav id="navMenu" aria-label="Tablet and Mobile Navigation">
+ <nav id="navMenu" aria-label="Tablet and Mobile Navigation">
     <div class="drawer-header">
       <h3>Menu</h3>
       <button id="closeMenu" class="close-menu" type="button" aria-label="Close Navigation Menu">
@@ -189,7 +184,6 @@ function openCertificate(file,title){
     <a href="#home" class="mobile-only"><i class="fas fa-download"></i><span>Download App</span><i class="fas fa-chevron-right menu-arrow"></i></a>
     <a href="#partnership" class="mobile-only"><i class="fas fa-store"></i><span>Register Your Salon</span><i class="fas fa-chevron-right menu-arrow"></i></a>
   </nav>
-
 </header>
 
 <!-- Drawer Overlay -->
@@ -286,6 +280,25 @@ function openCertificate(file,title){
     </div>
   </div>
 </main>
+
+<!-- Floating Sticky Action Icons -->
+<aside class="right-floating-menu">
+  <div class="float-group">
+    <button class="float-btn demo" id="floatPlayDemoBtn" title="Watch Demo">
+      <i class="fas fa-play"></i>
+    </button>
+  </div>
+  <div class="float-group">
+    <a href="https://wa.me/" target="_blank" class="float-btn whatsapp" title="WhatsApp">
+      <i class="fas fa-comment"></i>
+    </a>
+  </div>
+  <div class="float-group">
+    <a href="mailto:support@salonapp.com" class="float-btn email" title="Email Us">
+      <i class="fas fa-envelope"></i>
+    </a>
+  </div>
+</aside>
 
 <!-- Bottom Stats Dashboard Bar -->
 <section class="stats-bar">
@@ -972,74 +985,56 @@ CERTIFICATES & DOCUMENTS SECTION
       </div>
 
       <!-- 6-Column Stats Strip -->
-      <div class="bp-stats-bar upcoming-modern">
-  <div class="bp-stat-item">
-    <div class="bp-avatar-wrap">
-      <img src="img/1.jpg" alt="Partner Salons">
-      <span class="bp-avatar-badge bp-s-purple"><i class="fa-solid fa-user-group"></i></span>
-    </div>
-    <div class="bp-stat-text">
-      <strong>50+ Partner Salons</strong>
-      <span>Active salons onboarded</span>
-    </div>
-  </div>
+      <div class="bp-stats-bar">
+        <div class="bp-stat-item">
+          <span class="bp-stat-icon bp-s-purple"><i class="fa-solid fa-user-group"></i></span>
+          <div>
+            <strong>500+</strong>
+            <span>Partner Salons</span>
+          </div>
+        </div>
 
-  <div class="bp-stat-item">
-    <div class="bp-avatar-wrap">
-      <img src="img/2.jpg" alt="Appointments">
-      <span class="bp-avatar-badge bp-s-blue"><i class="fa-regular fa-calendar-check"></i></span>
-    </div>
-    <div class="bp-stat-text">
-      <strong>10L+ Appointments</strong>
-      <span>Bookings completed</span>
-    </div>
-  </div>
+        <div class="bp-stat-item">
+          <span class="bp-stat-icon bp-s-blue"><i class="fa-regular fa-calendar-check"></i></span>
+          <div>
+            <strong>10L+</strong>
+            <span>Appointments</span>
+          </div>
+        </div>
 
-  <div class="bp-stat-item">
-    <div class="bp-avatar-wrap">
-      <img src="img/3.jpg" alt="Happy Customers">
-      <span class="bp-avatar-badge bp-s-peach"><i class="fa-regular fa-face-smile"></i></span>
-    </div>
-    <div class="bp-stat-text">
-      <strong>1,00,000+ Customers</strong>
-      <span>Verified happy clients</span>
-    </div>
-  </div>
+        <div class="bp-stat-item">
+          <span class="bp-stat-icon bp-s-peach"><i class="fa-regular fa-face-smile"></i></span>
+          <div>
+            <strong>1,00,000+</strong>
+            <span>Happy Customers</span>
+          </div>
+        </div>
 
-  <div class="bp-stat-item">
-    <div class="bp-avatar-wrap">
-      <img src="img/1.jpg" alt="Cities">
-      <span class="bp-avatar-badge bp-s-green"><i class="fa-regular fa-building"></i></span>
-    </div>
-    <div class="bp-stat-text">
-      <strong>10+ Cities</strong>
-      <span>Expanding pan-India</span>
-    </div>
-  </div>
+        <div class="bp-stat-item">
+          <span class="bp-stat-icon bp-s-green"><i class="fa-regular fa-building"></i></span>
+          <div>
+            <strong>20+</strong>
+            <span>Cities</span>
+          </div>
+        </div>
 
-  <div class="bp-stat-item">
-    <div class="bp-avatar-wrap">
-      <img src="img/2.jpg" alt="Average Rating">
-      <span class="bp-avatar-badge bp-s-gold"><i class="fa-regular fa-star"></i></span>
-    </div>
-    <div class="bp-stat-text">
-      <strong>4.9/5 Rating</strong>
-      <span>Trusted user score</span>
-    </div>
-  </div>
+        <div class="bp-stat-item">
+          <span class="bp-stat-icon bp-s-gold"><i class="fa-regular fa-star"></i></span>
+          <div>
+            <strong>4.9/5</strong>
+            <span>Average Rating</span>
+          </div>
+        </div>
 
-  <div class="bp-stat-item">
-    <div class="bp-avatar-wrap">
-      <img src="img/3.jpg" alt="App Downloads">
-      <span class="bp-avatar-badge bp-s-pink"><i class="fa-solid fa-download"></i></span>
+        <div class="bp-stat-item">
+          <span class="bp-stat-icon bp-s-pink"><i class="fa-solid fa-download"></i></span>
+          <div>
+            <strong>100K+</strong>
+            <span>App Downloads</span>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="bp-stat-text">
-      <strong>100K+ Downloads</strong>
-      <span>Android installs</span>
-    </div>
-  </div>
-</div>
-      
 
     <!-- Full-Width Band: What Partners Say -->
     <div class="bp-testimonials-band">
@@ -1369,59 +1364,88 @@ CERTIFICATES & DOCUMENTS SECTION
     </div>
   </section>
 
-  <!-- Single Floating Accessibility Button (Reuses #floatPlayDemoBtn on Mobile) -->
-<div class="a11y-fab-wrapper" id="a11yFab">
-  <button
-    type="button"
-    class="a11y-main-btn"
-    id="a11yToggleBtn"
-    aria-expanded="false"
-    aria-controls="a11yMenu"
-    aria-label="Accessibility Menu"
-  >
-    <i class="fa-solid fa-universal-access"></i>
-  </button>
+  <!-- Single Floating Accessibility Button -->
+  <div class="a11y-fab-wrapper" id="a11yFab">
+    <button
+      type="button"
+      class="a11y-main-btn"
+      id="a11yToggleBtn"
+      aria-expanded="false"
+      aria-controls="a11yMenu"
+      aria-label="Accessibility Menu"
+    >
+      <i class="fa-solid fa-universal-access"></i>
+    </button>
 
-  <div class="a11y-menu" id="a11yMenu" role="menu">
-    <button
-      type="button"
-      class="a11y-action-btn a11y-video-btn"
-      id="floatPlayDemoBtn"
-      data-label="Play Video"
-      title="Watch Demo"
-      aria-label="Play Demo Video"
-    >
-      <i class="fa-solid fa-play"></i>
-    </button>
-    <a
-      href="https://wa.me/911234567890"
-      target="_blank"
-      rel="noopener"
-      class="a11y-action-btn"
-      data-label="WhatsApp"
-      aria-label="Chat on WhatsApp"
-    >
-      <i class="fa-brands fa-whatsapp"></i>
-    </a>
-    <a
-      href="mailto:support@salonapp.com"
-      class="a11y-action-btn"
-      data-label="Email Us"
-      aria-label="Email Us"
-    >
-      <i class="fa-solid fa-envelope"></i>
-    </a>
-    <button
-      type="button"
-      class="a11y-action-btn"
-      id="fabScrollTopBtn"
-      data-label="Scroll to Top"
-      aria-label="Scroll to Top"
-    >
-      <i class="fa-solid fa-arrow-up"></i>
-    </button>
+    <div class="a11y-menu" id="a11yMenu" role="menu">
+      <a
+        href="https://wa.me/911234567890"
+        target="_blank"
+        rel="noopener"
+        class="a11y-action-btn"
+        data-label="WhatsApp"
+        aria-label="Chat on WhatsApp"
+      >
+        <i class="fa-brands fa-whatsapp"></i>
+      </a>
+      <a
+        href="mailto:support@salonapp.com"
+        class="a11y-action-btn"
+        data-label="Email Us"
+        aria-label="Email Us"
+      >
+        <i class="fa-solid fa-envelope"></i>
+      </a>
+      <button
+        type="button"
+        class="a11y-action-btn"
+        id="fabScrollTopBtn"
+        data-label="Scroll to Top"
+        aria-label="Scroll to Top"
+      >
+        <i class="fa-solid fa-arrow-up"></i>
+      </button>
+    </div>
   </div>
-</div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-about">
+        <div class="footer-brand">
+          <span class="footer-brand-icon"><i class="fa-solid fa-scissors"></i></span>
+          <span class="footer-brand-name">SalonApp</span>
+        </div>
+        <p>India's most trusted salon booking platform for customers &amp; salon owners.</p>
+        <div class="social-row">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">Features</a></li>
+          <li><a href="#">Pricing</a></li>
+          <li><a href="#">Become a Partner</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>For Salons</h4>
+        <ul>
+          <li><a href="#">Register Your Salon</a></li>
+          <li><a href="#">Salon Dashboard</a></li>
+          <li><a href="#">Partner Benefits</a></li>
+          <li><a href="#">Resources</a></li>
+          <li><a href="#">Support</a></li>
+        </ul>
+      </div>
 
       <div class="footer-col footer-col-legal">
         <h4>Legal</h4>
@@ -1436,10 +1460,11 @@ CERTIFICATES & DOCUMENTS SECTION
 
     <div class="footer-bottom">
       <span>© Copyright 2020 - 2027 Dewaara Inc., All rights reserved.</span>
+
       <div class="visitors-horizontal" aria-label="Visitor Statistics">
-        <!-- <span class="visitor-stat">
+        <span class="visitor-stat">
           Today's Visitors: <strong id="todayVisitors">0</strong>
-        </span> -->
+        </span>
         <span class="visitor-stat">
           Total Visitors: <strong id="totalVisitors">0</strong>
         </span>
