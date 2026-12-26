@@ -4259,8 +4259,9 @@ body.dark-theme .a11y-action-btn.is-demo {
   .header-download { display: none; padding: 0.5rem; }
   #navMenu { width: 280px; right: -300px; }
   #navMenu a { padding: 0.75rem 0.625rem; font-size: 0.9375rem; }
-  .logo-text { font-size: 1.125rem; }
+  /*.logo-text { font-size: 1.125rem; }
   .logo-img { width: 1.875rem; height: 1.875rem; }
+  */
   .badge { display: none; }
   .hero-title { font-size: 1.875rem; }
   .hero-description { font-size: 0.8125rem; width: 100%; }
@@ -4513,5 +4514,72 @@ body.dark-theme .a11y-action-btn.is-demo {
     color: var(--strip-sub);
     white-space: nowrap;
     margin: 2px 0 0;
+  }
+  .glass-effect {
+    padding: 0.65rem 0.65rem;
+    gap: 0.25rem;
+  }
+
+  .logo {
+    gap: 0.3rem;
+    flex-shrink: 1;
+    min-width: 0;
+  }
+
+  .logo-img {
+    width: 1.55rem;
+    height: 1.55rem;
+    flex-shrink: 0;
+  }
+
+  .logo-text {
+    font-size: 0.95rem;
+    letter-spacing: -0.2px;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.22rem;
+    margin-left: auto;
+    margin-right: 0.15rem; /* halka sa left shift feel */
+    flex-shrink: 0;
+  }
+
+  .btn-admin {
+    padding: 0.32rem 0.38rem;
+    font-size: 0.78rem;
+    border-radius: 7px;
+  }
+
+  .lang-selector {
+    gap: 0.18rem;
+    font-size: 0.72rem;
+    padding: 0.15rem 0.1rem;
+  }
+
+  .theme-toggle {
+    padding: 0.18rem 0.28rem;
+    gap: 0.12rem;
+    border-radius: 14px;
+  }
+
+  .theme-toggle i {
+    padding: 0.16rem 0.22rem;
+    font-size: 0.64rem;
+  }
+
+  .header-download {
+    display: none !important;
+  }
+
+  .hamburger-btn {
+    display: inline-flex !important;
+    width: 2.15rem;
+    height: 2.15rem;
+    font-size: 1rem;
+    flex-shrink: 0;
+    margin-left: 0.1rem;
   }
 }
