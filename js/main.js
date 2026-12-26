@@ -1675,34 +1675,25 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // 2. Real localStorage Visitor Counter (Today & Total Horizontally)
-  const todayKey = `salonapp_visitors_${new Date().toISOString().slice(0, 10)}`;
+  // Total Visitor Counter
   const totalKey = 'salonapp_total_visitors';
-
-  const baseToday = 1245;
   const baseTotal = 254896;
 
-  let todayCount = Number(localStorage.getItem(todayKey));
   let totalCount = Number(localStorage.getItem(totalKey));
-
-  if (!Number.isFinite(todayCount) || todayCount < baseToday) {
-    todayCount = baseToday;
-  }
   if (!Number.isFinite(totalCount) || totalCount < baseTotal) {
     totalCount = baseTotal;
   }
 
   if (!sessionStorage.getItem('salonapp_counted_session')) {
-    todayCount += 1;
     totalCount += 1;
-    localStorage.setItem(todayKey, String(todayCount));
     localStorage.setItem(totalKey, String(totalCount));
     sessionStorage.setItem('salonapp_counted_session', '1');
   }
 
-  const todayEl = document.getElementById('todayVisitors');
   const totalEl = document.getElementById('totalVisitors');
-  if (todayEl) todayEl.textContent = todayCount.toLocaleString('en-IN');
-  if (totalEl) totalEl.textContent = totalCount.toLocaleString('en-IN');
+  if (totalEl) {
+    totalEl.textContent = totalCount.toLocaleString('en-IN');
+  }
 
   // 3. Single Floating Accessibility Button (Vertical Expandable Menu)
   const fab = document.getElementById('a11yFab');
