@@ -55,7 +55,7 @@
   }
 
   /* =========================================================
-     2. SalonAI Assistant (💬 Delay + Next Question Suggestions)
+     2. SalonAI Assistant
      ========================================================= */
   const streamEl = document.getElementById('faqAiStream');
   const formEl = document.getElementById('faqAiForm');
@@ -286,26 +286,36 @@
   }
 
   function matchLocalFaq(query) {
-    const q = query.toLowerCase();
-    let best = null;
-    let bestScore = 0;
+  const q = query
+    .toLowerCase()
+    .replace(/[?!.,।]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
 
-    for (const item of kbItems) {
-      let score = 0;
-      for (const k of item.keys || []) {
-        if (q.includes(k.toLowerCase())) score += 1;
-      }
-      if (score > bestScore) {
-        bestScore = score;
-        best = {
-          text: item.answer,
-          source: item.source || 'FAQ',
-          suggestions: Array.isArray(item.nextQuestions) ? item.nextQuestions : [],
-        };
+  let best = null;
+  let bestScore = 0;
+
+  for (const item of kbItems) {
+    let score = 0;
+    for (const k of item.keys || []) {
+      const key = k.toLowerCase().trim();
+      if (key && q.includes(key)) {
+        // Multi-word phrase matches get slightly higher weight
+        score += key.includes(' ') ? 2 : 1;
       }
     }
-    return best;
+    if (score > bestScore) {
+      bestScore = score;
+      best = {
+        text: item.answer,
+        source: item.source || 'FAQ',
+        suggestions: Array.isArray(item.nextQuestions) ? item.nextQuestions : [],
+      };
+    }
   }
+  return best;
+}
+
 
   function wait(ms) {
     return new Promise((resolve) => setTimeout(resolve, ms));
