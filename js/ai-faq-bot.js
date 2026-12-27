@@ -66,7 +66,7 @@
   if (!streamEl || !formEl || !inputEl) return;
 
   const STORAGE_KEY = 'salonapp_faq_ai_thread_v4';
-  const KB_URL = 'data/faq-kb.json';
+  const KB_URL = 'js/faq-kb.json';
   const PROXY_ENDPOINT = ''; // Paste deployed Cloudflare Worker URL here
   const REPLY_DELAY_MS = 850; // Realistic 💬 typing delay
   const COOLDOWN_MS = 700;
