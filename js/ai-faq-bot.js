@@ -61,7 +61,7 @@
 
   if (!streamEl || !formEl || !inputEl) return;
 
-  const KB_URL = 'data/faq-kb.json';
+  const KB_URL = 'js/faq-kb.json';
   const PROXY_ENDPOINT = ''; // Paste deployed Cloudflare Worker URL here
   const FORCE_ENGLISH_OUTPUT = true; // Set false to reply in detected en/hi/hinglish
   const REPLY_DELAY_MS = 800;
