@@ -1,179 +1,345 @@
 {
-  "welcomeMessage": "Hi! Browse the Top Asked Questions on the left, or ask any other question here.",
-  "piiNotice": "Avoid sharing phone numbers, OTPs, or payment details in chat.",
+  "botConfig": {
+    "version": "2.1",
+    "defaultLanguage": "en",
+    "supportedLanguages": ["en", "hi", "hinglish"],
+    "matchThreshold": 0.6,
+    "smallTalk": {
+      "greeting": {
+        "keywords": ["hi", "hello", "hey", "namaste", "namaskar", "नमस्ते", "हेलो"],
+        "phrases": ["good morning", "good evening", "kaise ho", "how are you"],
+        "answer": {
+          "en": "Hello! Welcome to SalonApp support. How can I help with bookings or salon registration?",
+          "hi": "नमस्ते! SalonApp सपोर्ट में आपका स्वागत है। बुकिंग या सैलून रजिस्ट्रेशन में क्या मदद चाहिए?",
+          "hinglish": "Hello! SalonApp support mein aapka swagat hai. Booking ya salon registration mein kya madad chahiye?"
+        }
+      }
+    },
+    "welcomeMessage": {
+      "en": "Hi! Browse Top Asked Questions on the left, or ask any question here.",
+      "hi": "नमस्ते! बाईं ओर मुख्य प्रश्न देखें, या यहाँ अपना सवाल पूछें।",
+      "hinglish": "Hi! Left side mein Top Questions dekhein, ya yahan apna sawal poochein."
+    },
+    "piiNotice": {
+      "en": "Avoid sharing phone numbers, OTPs, or payment details in chat.",
+      "hi": "चैट में फोन नंबर, OTP या पेमेंट की जानकारी साझा न करें।",
+      "hinglish": "Chat mein phone number, OTP, ya payment details share na karein."
+    },
+    "fallback": {
+      "unrecognized": {
+        "en": "I didn't catch that. Rephrase your question or choose a topic below.",
+        "hi": "मैं यह समझ नहीं पाया। कृपया सवाल दोबारा लिखें या नीचे दिए विषय चुनें।",
+        "hinglish": "Mujhe yeh samajh nahi aaya. Sawal dobara likhein ya neeche diye topics chunein."
+      },
+      "escalateToHumanAfter": 2,
+      "escalationAction": "OPEN_CONTACT_FORM"
+    }
+  },
   "initialSuggestions": [
-    "How do customer booking fees (₹5, ₹10, ₹20) work?",
-    "Are there any commissions for salon partners?",
-    "How do I register my salon?"
+    {
+      "itemId": "pricing_customer",
+      "label": {
+        "en": "How do customer booking fees (₹5, ₹10, ₹20) work?",
+        "hi": "कस्टमर बुकिंग फीस (₹5, ₹10, ₹20) कैसे काम करती है?",
+        "hinglish": "Customer booking fees (₹5, ₹10, ₹20) kaise kaam karti hain?"
+      }
+    },
+    {
+      "itemId": "partner_subscription",
+      "label": {
+        "en": "Are there any commissions for salon partners?",
+        "hi": "सैलून पार्टनर्स के लिए कोई कमीशन है?",
+        "hinglish": "Salon partners ke liye koi commission hai?"
+      }
+    },
+    {
+      "itemId": "register_salon",
+      "label": {
+        "en": "How do I register my salon?",
+        "hi": "मैं अपना सैलून कैसे रजिस्टर करूँ?",
+        "hinglish": "Main apna salon kaise register karoon?"
+      }
+    }
   ],
   "items": [
     {
       "id": "overview",
-      "keys": [
-        "salonapp", "what is", "about", "platform", "features", "overview",
-        "kya hai", "app kya hai", "website", "jankari",
-        "क्या है", "ऐप क्या है", "जानकारी", "फीचर्स"
-      ],
+      "audience": "both",
+      "priority": 2,
       "source": "FAQ",
-      "answer": "SalonApp is an all-in-one salon booking and management platform for customers and salon owners.",
-      "nextQuestions": [
-        "How do I book a salon appointment?",
-        "How do customer booking fees (₹5, ₹10, ₹20) work?"
-      ]
+      "keywords": ["salonapp", "about", "platform", "features", "overview", "website", "jankari", "जानकारी", "फीचर्स"],
+      "phrases": ["what is", "kya hai", "app kya hai", "क्या है", "ऐप क्या है"],
+      "answer": {
+        "en": "SalonApp is an all-in-one booking and management platform connecting customers with nearby salons and giving owners staff and slot tools.",
+        "hi": "SalonApp एक ऑल-इन-वन बुकिंग और मैनेजमेंट प्लेटफॉर्म है जो ग्राहकों को नजदीकी सैलून से जोड़ता है और मालिकों को स्टाफ व स्लॉट टूल देता है।",
+        "hinglish": "SalonApp ek all-in-one booking aur management platform hai jo customers ko nearby salons se jodta hai aur owners ko staff aur slot tools deta hai."
+      },
+      "nextItemIds": ["booking", "pricing_customer"]
     },
     {
       "id": "booking",
-      "keys": [
-        "book", "booking", "appointment", "slot", "reserve", "time", "seat",
-        "kaise book", "booking kaise", "slot book",
-        "बुकिंग", "अपॉइंटमेंट", "स्लॉट", "बुकिंग कैसे"
-      ],
+      "audience": "customer",
+      "priority": 3,
       "source": "FAQ",
-      "answer": "Open SalonApp, pick a nearby salon, select your services and stylist, choose a time slot, and tap Confirm Booking.",
-      "nextQuestions": [
-        "Can I reschedule or cancel my appointment?",
-        "What payment options are supported?"
-      ]
+      "keywords": ["book", "booking", "appointment", "slot", "reserve", "seat", "बुकिंग", "अपॉइंटमेंट", "स्लॉट"],
+      "phrases": ["kaise book", "booking kaise", "slot book", "book a salon", "बुकिंग कैसे"],
+      "answer": {
+        "en": "Open SalonApp, pick a nearby salon, select services and stylist, choose a time slot, and tap Confirm Booking.",
+        "hi": "SalonApp खोलें, नजदीकी सैलून चुनें, सर्विस और स्टाइलिस्ट चुनें, स्लॉट तय करें और Confirm Booking दबाएं।",
+        "hinglish": "SalonApp open karein, nearby salon chunein, services aur stylist select karein, time slot chunein, aur Confirm Booking tap karein."
+      },
+      "action": {
+        "type": "LINK",
+        "label": {
+          "en": "Download App to Book",
+          "hi": "बुकिंग के लिए ऐप डाउनलोड करें",
+          "hinglish": "Book karne ke liye app download karein"
+        },
+        "target": "#home"
+      },
+      "nextItemIds": ["refund_cancel", "payments"]
     },
     {
       "id": "pricing_customer",
-      "keys": [
-        "price", "pricing", "cost", "free", "charge", "fee", "city", "5", "10", "20", "service fee", "rupees",
-        "kitna paisa", "charges", "kitna charge", "tier",
-        "प्राइस", "चार्ज", "फीस", "किराया", "कितना पैसा"
-      ],
+      "audience": "customer",
+      "priority": 4,
       "source": "FAQ",
-      "answer": "Browsing is free for customers. A nominal booking service charge of ₹5, ₹10, or ₹20 applies by city tier (X, Y, or Z), shown before checkout.",
-      "nextQuestions": [
-        "Are there any commissions for salon partners?",
-        "What payment options are supported?"
-      ]
+      "keywords": ["price", "pricing", "cost", "free", "charge", "fee", "tier", "rupees", "प्राइस", "चार्ज", "फीस"],
+      "phrases": ["service fee", "kitna paisa", "kitna charge", "booking fee", "5 rupees", "10 rupees", "20 rupees", "कितना पैसा"],
+      "answer": {
+        "en": "Browsing is free. A nominal booking service fee of ₹5, ₹10, or ₹20 applies by city tier (X, Y, or Z), shown before checkout and subject to policy updates.",
+        "hi": "ब्राउज़ करना मुफ़्त है। शहर के टियर (X, Y, या Z) के अनुसार ₹5, ₹10, या ₹20 बुकिंग शुल्क चेकआउट से पहले दिखता है और पॉलिसी के अनुसार बदल सकता है।",
+        "hinglish": "Browsing free hai. City tier (X, Y, ya Z) ke hisab se ₹5, ₹10, ya ₹20 booking fee checkout se pehle dikhti hai aur policy updates ke hisab se badal sakti hai."
+      },
+      "nextItemIds": ["service_pricing_addons", "offers_coupons"]
+    },
+    {
+      "id": "service_pricing_addons",
+      "audience": "customer",
+      "priority": 4,
+      "source": "FAQ",
+      "keywords": ["menu", "addons", "add-on", "extra", "beard", "trim", "length", "estimate", "मेनू", "एक्स्ट्रा"],
+      "phrases": ["final price", "extra charge", "hair length", "service price", "addon cost", "अतिरिक्त शुल्क"],
+      "answer": {
+        "en": "App menu prices are estimates for standard services. Final billing can change if you add extras or need adjustments for hair length or products.",
+        "hi": "ऐप मेनू की कीमतें स्टैंडर्ड सर्विस का अनुमान हैं। अतिरिक्त सेवा, हेयर लेंथ या प्रोडक्ट बदलने पर फाइनल बिल बदल सकता है।",
+        "hinglish": "App menu prices standard services ka estimate hain. Extra add-ons ya hair length/product changes par final bill badal sakta hai."
+      },
+      "nextItemIds": ["pricing_customer", "payments"]
+    },
+    {
+      "id": "offers_coupons",
+      "audience": "customer",
+      "priority": 3,
+      "source": "FAQ",
+      "keywords": ["offer", "offers", "coupon", "promo", "voucher", "loyalty", "discount", "कूपन", "ऑफर", "डिस्काउंट"],
+      "phrases": ["promo code", "referral bonus", "cashback", "booking fee discount", "प्रोमो कोड"],
+      "answer": {
+        "en": "Active promo codes or loyalty credits appear at checkout when eligible. Terms specify whether a discount applies to service totals or booking fees.",
+        "hi": "योग्य होने पर प्रोमो कोड या लॉयल्टी क्रेडिट चेकआउट पर दिखते हैं। शर्तों में तय होता है कि छूट सर्विस पर मिलेगी या बुकिंग फीस पर।",
+        "hinglish": "Eligible hone par promo codes ya loyalty credits checkout par dikhte hain. Terms batate hain ki discount service total par hai ya booking fee par."
+      },
+      "nextItemIds": ["pricing_customer", "refund_cancel"]
+    },
+    {
+      "id": "no_show_late",
+      "audience": "customer",
+      "priority": 4,
+      "source": "Policy",
+      "keywords": ["late", "delay", "noshow", "no-show", "missed", "absent", "देर", "लेट"],
+      "phrases": ["running late", "stylist unavailable", "missed slot", "15 minutes late", "स्टाइलिस्ट नहीं है"],
+      "answer": {
+        "en": "Grace periods and no-show rules depend on the salon. If you are running late or your stylist is unavailable, update in My Bookings or contact support early.",
+        "hi": "ग्रेस पीरियड और नो-शो नियम सैलून पर निर्भर करते हैं। देर होने या स्टाइलिस्ट न होने पर My Bookings अपडेट करें या तुरंत सपोर्ट से संपर्क करें।",
+        "hinglish": "Grace period aur no-show rules salon par depend karte hain. Late hone ya stylist unavailable hone par My Bookings update karein ya support se baat karein."
+      },
+      "nextItemIds": ["refund_cancel", "support_contact"]
     },
     {
       "id": "partner_subscription",
-      "keys": [
-        "commission", "hidden", "cut", "deduction", "subscription", "partner fee", "owner charge", "plan", "salon owner",
-        "kamai", "kitna katega", "commission kitna", "subscription plan",
-        "कमीशन", "सब्सक्रिप्शन", "प्लान", "कटौती"
-      ],
+      "audience": "partner",
+      "priority": 4,
       "source": "FAQ",
-      "answer": "Salon partners pay only their subscription plan with zero per-booking commissions or hidden deductions.",
-      "nextQuestions": [
-        "How do I register my salon?",
-        "What features are in the Admin & Owner Dashboard?"
-      ]
+      "keywords": ["commission", "hidden", "cut", "deduction", "subscription", "plan", "kamai", "कमीशन", "सब्सक्रिप्शन", "प्लान", "कटौती"],
+      "phrases": ["partner fee", "owner charge", "salon owner", "kitna katega", "commission kitna", "subscription plan"],
+      "answer": {
+        "en": "Salon partners pay only their subscription plan with zero per-booking commissions and no hidden deductions.",
+        "hi": "सैलून पार्टनर्स केवल अपना सब्सक्रिप्शन प्लान देते हैं—प्रति-बुकिंग कोई कमीशन या छिपी कटौती नहीं है।",
+        "hinglish": "Salon partners sirf apna subscription plan pay karte hain—zero per-booking commission aur koi hidden deductions nahi hain."
+      },
+      "nextItemIds": ["register_salon", "partner_payout_tax"]
     },
     {
       "id": "register_salon",
-      "keys": [
-        "register", "partner", "signup", "join", "list salon", "add salon", "business",
-        "salon kaise jode", "dukan", "shop add", "register kaise",
-        "रजिस्टर", "पार्टनर", "सैलून जोड़ें", "दुकान"
-      ],
+      "audience": "partner",
+      "priority": 3,
       "source": "FAQ",
-      "answer": "Use Download App or the Salons / Partner section to create your salon profile, add services, set hours, and accept bookings.",
-      "nextQuestions": [
-        "Are there any commissions for salon partners?",
-        "How do customers find my shop location?"
-      ]
+      "keywords": ["register", "partner", "signup", "join", "business", "dukan", "रजिस्टर", "पार्टनर", "दुकान"],
+      "phrases": ["list salon", "add salon", "salon kaise jode", "shop add", "register kaise", "सैलून जोड़ें"],
+      "answer": {
+        "en": "Use the Partner or Salons onboarding flow to create your profile, add services, set hours, and enable bookings.",
+        "hi": "प्रोफ़ाइल बनाने, सेवाएं जोड़ने, समय तय करने और बुकिंग शुरू करने के लिए Partner या Salons ऑनबोर्डिंग फ़्लो का उपयोग करें।",
+        "hinglish": "Profile banane, services add karne, hours set karne, aur bookings enable karne ke liye Partner ya Salons onboarding flow use karein."
+      },
+      "action": {
+        "type": "LINK",
+        "label": {
+          "en": "Register as a Partner",
+          "hi": "पार्टनर के रूप में रजिस्टर करें",
+          "hinglish": "Partner ke roop mein register karein"
+        },
+        "target": "#partner-signup"
+      },
+      "nextItemIds": ["partner_verification", "partner_subscription"]
+    },
+    {
+      "id": "partner_verification",
+      "audience": "partner",
+      "priority": 4,
+      "source": "FAQ",
+      "keywords": ["verification", "verify", "kyc", "documents", "license", "approval", "वेरिफिकेशन", "दस्तावेज"],
+      "phrases": ["onboarding requirements", "shop proof", "gst certificate", "approval time", "सैलून वेरिफाई"],
+      "answer": {
+        "en": "Verification requires basic business details, address proof, and applicable local registrations or bank details before listings go live.",
+        "hi": "लिस्टिंग लाइव होने से पहले बेसिक बिजनेस विवरण, पते का प्रमाण और लागू स्थानीय रजिस्ट्रेशन या बैंक जानकारी जरूरी होती है।",
+        "hinglish": "Listing live hone se pehle basic business details, address proof, aur applicable local registrations ya bank details zaroori hain."
+      },
+      "nextItemIds": ["register_salon", "partner_payout_tax"]
+    },
+    {
+      "id": "partner_payout_tax",
+      "audience": "partner",
+      "priority": 4,
+      "source": "FAQ",
+      "keywords": ["settlement", "payout", "invoice", "gst", "tds", "tax", "billing", "जीएसटी", "टैक्स", "इनवॉइस"],
+      "phrases": ["payout schedule", "tax invoice", "settlement cycle", "gst bill", "पेआउट कब"],
+      "answer": {
+        "en": "Settlement cycles, minimum thresholds, and GST or tax invoices follow your partner billing terms and payout dashboard records.",
+        "hi": "सेटलमेंट साइकिल, न्यूनतम सीमा और GST या टैक्स इनवॉइस आपके पार्टनर बिलिंग नियमों व पेआउट डैशबोर्ड के अनुसार होते हैं।",
+        "hinglish": "Settlement cycles, minimum thresholds, aur GST ya tax invoices aapke partner billing terms aur payout dashboard ke hisab se hote hain."
+      },
+      "nextItemIds": ["partner_subscription", "admin_dashboard"]
     },
     {
       "id": "shop_location",
-      "keys": [
-        "location", "nearby", "address", "gps", "map", "area", "distance", "find salon",
-        "nazdiki", "kahan hai", "area me", "salon kahan",
-        "लोकेशन", "नजदीकी", "पता", "मैप", "कहाँ है"
-      ],
+      "audience": "both",
+      "priority": 2,
       "source": "FAQ",
-      "answer": "SalonApp uses location and area search so customers can find nearby verified salons, distances, and live slots.",
-      "nextQuestions": [
-        "How do I book a salon appointment?",
-        "How do I register my salon?"
-      ]
+      "keywords": ["location", "nearby", "address", "gps", "map", "area", "distance", "nazdiki", "लोकेशन", "नजदीकी", "पता", "मैप"],
+      "phrases": ["find salon", "kahan hai", "area me", "salon kahan", "कहाँ है"],
+      "answer": {
+        "en": "Location and area search surface nearby verified salons, distances, and live slot availability.",
+        "hi": "लोकेशन और एरिया सर्च से नजदीकी वेरिफाइड सैलून, दूरी और लाइव स्लॉट दिखते हैं।",
+        "hinglish": "Location aur area search se nearby verified salons, distance, aur live slots dikhte hain."
+      },
+      "nextItemIds": ["booking", "register_salon"]
     },
     {
       "id": "admin_dashboard",
-      "keys": [
-        "dashboard", "admin", "staff", "stylist", "shift", "manage", "billing", "walk-in", "report", "owner panel",
-        "staff manage", "panel", "reports",
-        "डैशबोर्ड", "एडमिन", "स्टाफ", "शिफ्ट", "बिलिंग"
-      ],
+      "audience": "partner",
+      "priority": 3,
       "source": "FAQ",
-      "answer": "The Owner and Admin Dashboard lets you manage staff shifts, assign services, track walk-in and online bookings, and view reports.",
-      "nextQuestions": [
-        "Are there any commissions for salon partners?",
-        "Is my personal and business data secure?"
-      ]
+      "keywords": ["dashboard", "admin", "staff", "stylist", "shift", "manage", "billing", "report", "panel", "reports", "डैशबोर्ड", "एडमिन", "स्टाफ", "शिफ्ट", "बिलिंग"],
+      "phrases": ["walk-in", "owner panel", "staff manage"],
+      "answer": {
+        "en": "The Owner and Admin Dashboard supports staff shifts, service assignments, walk-in and online booking tracking, and reports.",
+        "hi": "ओनर और एडमिन डैशबोर्ड में स्टाफ शिफ्ट, सर्विस असाइनमेंट, वॉक-इन व ऑनलाइन बुकिंग ट्रैकिंग और रिपोर्ट की सुविधा है।",
+        "hinglish": "Owner aur Admin Dashboard mein staff shifts, service assignments, walk-in aur online booking tracking, aur reports milte hain."
+      },
+      "nextItemIds": ["partner_payout_tax", "security_privacy"]
     },
     {
       "id": "payments",
-      "keys": [
-        "payment", "pay", "upi", "card", "payout", "net banking", "cash", "pay at salon",
-        "paise kaise", "online pay", "payout kab",
-        "पेमेंट", "यूपीआई", "कार्ड", "भुगतान", "कैश"
-      ],
+      "audience": "both",
+      "priority": 3,
       "source": "FAQ",
-      "answer": "SalonApp supports UPI, debit/credit cards, net banking, and Pay-at-Salon with clear payout tracking for partners.",
-      "nextQuestions": [
-        "Can I reschedule or cancel my appointment?",
-        "Is my personal and business data secure?"
-      ]
+      "keywords": ["payment", "pay", "upi", "card", "payout", "cash", "पेमेंट", "यूपीआई", "कार्ड", "भुगतान", "कैश"],
+      "phrases": ["net banking", "pay at salon", "paise kaise", "online pay", "payout kab"],
+      "answer": {
+        "en": "SalonApp supports UPI, debit and credit cards, net banking, and Pay-at-Salon, with payout tracking for partners.",
+        "hi": "SalonApp में UPI, डेबिट/क्रेडिट कार्ड, नेट बैंकिंग और Pay-at-Salon उपलब्ध हैं, साथ ही पार्टनर्स के लिए पेआउट ट्रैकिंग भी है।",
+        "hinglish": "SalonApp UPI, debit/credit cards, net banking, aur Pay-at-Salon support karta hai, saath mein partners ke liye payout tracking bhi hai."
+      },
+      "nextItemIds": ["refund_cancel", "partner_payout_tax"]
     },
     {
       "id": "refund_cancel",
-      "keys": [
-        "refund", "cancel", "reschedule", "policy", "change time",
-        "booking cancel", "wapas", "time badalna", "cancel kaise",
-        "रिफंड", "कैंसिल", "रद्द", "पॉलिसी", "वापसी"
-      ],
+      "audience": "customer",
+      "priority": 4,
       "source": "Policy",
-      "answer": "You can cancel or reschedule from My Bookings before the salon cutoff window. Refund and fee terms follow the footer policy.",
-      "nextQuestions": [
-        "What payment options are supported?",
-        "How can I contact customer support?"
-      ]
+      "keywords": ["refund", "cancel", "reschedule", "policy", "wapas", "रिफंड", "कैंसिल", "रद्द", "पॉलिसी", "वापसी"],
+      "phrases": ["change time", "booking cancel", "time badalna", "cancel kaise"],
+      "answer": {
+        "en": "Cancel or reschedule in My Bookings before the cutoff window. Booking service fees and service refunds follow separate policy terms in the footer.",
+        "hi": "कटऑफ समय से पहले My Bookings में रद्द या रीशेड्यूल करें। बुकिंग फीस और सर्विस रिफंड के नियम फुटर पॉलिसी के अनुसार अलग होते हैं।",
+        "hinglish": "Cutoff window se pehle My Bookings mein cancel ya reschedule karein. Booking fee aur service refund ke rules footer policy ke hisab se alag hote hain."
+      },
+      "nextItemIds": ["no_show_late", "support_contact"]
+    },
+    {
+      "id": "account_login_pii",
+      "audience": "both",
+      "priority": 4,
+      "source": "Security",
+      "keywords": ["login", "otp", "account", "delete", "erase", "redact", "डिलीट", "लॉगिन", "अकाउंट"],
+      "phrases": ["delete account", "otp not received", "remove my data", "account deletion", "डेटा हटाएं"],
+      "answer": {
+        "en": "Never share OTPs in chat. For login issues or account/data deletion requests, use your account privacy settings or submit a request via support.",
+        "hi": "चैट में OTP साझा न करें। लॉगिन समस्या या अकाउंट/डेटा डिलीट करने के लिए प्राइवेसी सेटिंग या सपोर्ट के माध्यम से अनुरोध भेजें।",
+        "hinglish": "Chat mein OTP share na karein. Login issue ya account/data deletion ke liye privacy settings ya support ke through request bhejein."
+      },
+      "nextItemIds": ["security_privacy", "support_contact"]
     },
     {
       "id": "security_privacy",
-      "keys": [
-        "safe", "data", "security", "privacy", "encrypted", "hack", "private", "password", "otp",
-        "surakshit", "data safe", "privacy policy",
-        "सुरक्षा", "डेटा", "प्राइवेसी", "सुरक्षित"
-      ],
+      "audience": "both",
+      "priority": 2,
       "source": "Security",
-      "answer": "Account, booking, and transaction data are protected with encrypted connections and role-based access controls.",
-      "nextQuestions": [
-        "Which technology and devices does SalonApp support?",
-        "How can I contact customer support?"
-      ]
+      "keywords": ["safe", "data", "security", "privacy", "encrypted", "hack", "private", "password", "otp", "surakshit", "सुरक्षा", "डेटा", "प्राइवेसी", "सुरक्षित"],
+      "phrases": ["data safe", "privacy policy"],
+      "answer": {
+        "en": "Account, booking, and transaction records use TLS encryption in transit, protected storage controls, and role-based access.",
+        "hi": "अकाउंट, बुकिंग और लेनदेन डेटा के लिए ट्रांजिट में TLS एन्क्रिप्शन, सुरक्षित स्टोरेज कंट्रोल और रोल-बेस्ड एक्सेस लागू है।",
+        "hinglish": "Account, booking, aur transaction data ke liye transit mein TLS encryption, protected storage controls, aur role-based access use hota hai."
+      },
+      "nextItemIds": ["account_login_pii", "technology_devices"]
     },
     {
       "id": "technology_devices",
-      "keys": [
-        "technology", "tech", "mobile", "android", "ios", "iphone", "app", "download", "browser", "web",
-        "kaise chalega", "app download",
-        "टेक्नोलॉजी", "मोबाइल", "एंड्रॉयड", "डाउनलोड"
-      ],
+      "audience": "both",
+      "priority": 2,
       "source": "Tech",
-      "answer": "SalonApp runs on a cloud-backed web and mobile architecture across Android, iOS, and modern browsers with real-time sync.",
-      "nextQuestions": [
-        "Is my personal and business data secure?",
-        "How do I register my salon?"
-      ]
+      "keywords": ["technology", "tech", "mobile", "android", "ios", "iphone", "app", "download", "browser", "web", "टेक्नोलॉजी", "मोबाइल", "एंड्रॉयड", "डाउनलोड"],
+      "phrases": ["kaise chalega", "app download"],
+      "answer": {
+        "en": "SalonApp runs on a cloud-backed web and mobile architecture across Android, iOS, and modern browsers with real-time sync.",
+        "hi": "SalonApp रियल-टाइम सिंक के साथ Android, iOS और आधुनिक ब्राउज़र पर क्लाउड वेब व मोबाइल आर्किटेक्चर पर चलता है।",
+        "hinglish": "SalonApp Android, iOS, aur modern browsers par real-time sync ke saath cloud-backed web aur mobile architecture par chalta hai."
+      },
+      "nextItemIds": ["security_privacy", "register_salon"]
     },
     {
       "id": "support_contact",
-      "keys": [
-        "support", "contact", "human", "help", "email", "call", "issue", "problem", "complaint",
-        "baat", "madad", "contact kaise",
-        "सपोर्ट", "संपर्क", "मदद", "शिकायत"
-      ],
+      "audience": "both",
+      "priority": 5,
       "source": "Support",
-      "answer": "Click Contact Us below the chat box to submit your query and reach the support team.",
-      "nextQuestions": [
-        "How do customer booking fees (₹5, ₹10, ₹20) work?",
-        "How do I register my salon?"
-      ]
+      "keywords": ["support", "contact", "human", "help", "email", "call", "issue", "problem", "complaint", "baat", "madad", "सपोर्ट", "संपर्क", "मदद", "शिकायत"],
+      "phrases": ["contact kaise", "talk to agent", "customer care"],
+      "answer": {
+        "en": "Open the Contact Us form to submit your query with your booking ID (never OTPs). Response times depend on support hours and queue volume.",
+        "hi": "बुकिंग ID के साथ (OTP कभी न दें) Contact Us फ़ॉर्म भरें। जवाब का समय सपोर्ट घंटों और कतार पर निर्भर करता है।",
+        "hinglish": "Booking ID ke saath (OTP kabhi nahi) Contact Us form submit karein. Response time support hours aur queue par depend karta hai."
+      },
+      "action": {
+        "type": "TRIGGER",
+        "label": {
+          "en": "Open Contact Form",
+          "hi": "संपर्क फ़ॉर्म खोलें",
+          "hinglish": "Contact form open karein"
+        },
+        "target": "OPEN_CONTACT_FORM"
+      },
+      "nextItemIds": ["refund_cancel", "account_login_pii"]
     }
   ]
 }
