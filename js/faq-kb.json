@@ -1,0 +1,131 @@
+{
+  "welcomeMessage": "Hi! Browse Top Asked Questions on the left — ya apna koi bhi sawaal English/Hindi mein yahan poochhein.",
+  "piiNotice": "Avoid sharing phone numbers, OTPs, or payment details in chat.",
+  "initialSuggestions": [
+    "How do customer booking fees (₹5, ₹10, ₹20) work?",
+    "Are there any commissions for salon partners?",
+    "How do I register my salon?"
+  ],
+  "items": [
+    {
+      "id": "overview",
+      "keys": ["salonapp", "what is", "about", "kya hai", "app kya hai", "website", "platform", "features", "jankari"],
+      "source": "FAQ",
+      "answer": "SalonApp ek all-in-one salon booking aur management platform hai. Customers nearby salons mein instant slot book kar sakte hain, aur owners staff, services aur billing manage karte hain.",
+      "nextQuestions": [
+        "How do I book a salon appointment?",
+        "How do customer booking fees (₹5, ₹10, ₹20) work?"
+      ]
+    },
+    {
+      "id": "booking",
+      "keys": ["book", "booking", "appointment", "slot", "reserve", "time", "kaise book", "booking kaise", "seat"],
+      "source": "FAQ",
+      "answer": "App open karein, nearby salon aur apni service/stylist chunein, available time slot select karein, aur Confirm Booking par tap karein — bina line mein lage.",
+      "nextQuestions": [
+        "Can I reschedule or cancel my appointment?",
+        "What payment options are supported?"
+      ]
+    },
+    {
+      "id": "pricing_customer",
+      "keys": ["price", "pricing", "cost", "free", "charge", "fee", "city", "5", "10", "20", "kitna paisa", "charges", "service fee", "rupees"],
+      "source": "FAQ",
+      "answer": "Customers ke liye salon browsing bilkul free hai. Booking par city tier (X, Y, ya Z) ke hisaab se ₹5, ₹10, ya ₹20 ka nominal service charge lagta hai, jo checkout par pehle dikhta hai.",
+      "nextQuestions": [
+        "Are there any commissions for salon partners?",
+        "What payment options are supported?"
+      ]
+    },
+    {
+      "id": "partner_subscription",
+      "keys": ["commission", "hidden", "cut", "deduction", "subscription", "partner fee", "owner charge", "plan", "salon owner", "kamai", "kitna katega"],
+      "source": "FAQ",
+      "answer": "Salon partners ko sirf apna chosen subscription plan dena hota hai — per-booking koi commission ya hidden deduction nahi lagta.",
+      "nextQuestions": [
+        "How do I register my salon?",
+        "What features are in the Admin & Owner Dashboard?"
+      ]
+    },
+    {
+      "id": "register_salon",
+      "keys": ["register", "partner", "signup", "join", "list salon", "add salon", "salon kaise jode", "dukan", "shop add", "business"],
+      "source": "FAQ",
+      "answer": "Download App par click karein ya Salons / Partner section mein jaakar apni shop profile, service menu, aur working hours add karke online bookings shuru karein.",
+      "nextQuestions": [
+        "Are there any commissions for salon partners?",
+        "How do customers find my shop location?"
+      ]
+    },
+    {
+      "id": "shop_location",
+      "keys": ["location", "nearby", "address", "gps", "map", "area", "city", "nazdiki", "kahan hai", "distance", "find salon"],
+      "source": "FAQ",
+      "answer": "SalonApp GPS aur area search use karta hai taaki customers apne nazdiki verified salons, distance, aur live slot availability turant dekh sakein.",
+      "nextQuestions": [
+        "How do I book a salon appointment?",
+        "How do I register my salon?"
+      ]
+    },
+    {
+      "id": "admin_dashboard",
+      "keys": ["dashboard", "admin", "staff", "stylist", "shift", "manage", "billing", "walk-in", "report", "owner panel"],
+      "source": "FAQ",
+      "answer": "Owner & Admin Dashboard se aap staff shifts set kar sakte hain, services assign kar sakte hain, walk-in aur online bookings track kar sakte hain, aur daily reports dekh sakte hain.",
+      "nextQuestions": [
+        "Are there any commissions for salon partners?",
+        "Is my personal and business data secure?"
+      ]
+    },
+    {
+      "id": "payments",
+      "keys": ["payment", "pay", "upi", "card", "payout", "net banking", "cash", "pay at salon", "paise kaise", "online pay"],
+      "source": "FAQ",
+      "answer": "SalonApp par UPI, debit/credit cards, net banking, aur Pay-at-Salon options available hain. Salon partners ko dashboard mein clear payout tracking milti hai.",
+      "nextQuestions": [
+        "Can I reschedule or cancel my appointment?",
+        "Is my personal and business data secure?"
+      ]
+    },
+    {
+      "id": "refund_cancel",
+      "keys": ["refund", "cancel", "reschedule", "policy", "change time", "booking cancel", "wapas", "time badalna"],
+      "source": "Policy",
+      "answer": "Aap My Bookings tab se salon ke cutoff time se pehle booking reschedule ya cancel kar sakte hain. Refund aur service fee rules footer policy ke mutabik lagu hote hain.",
+      "nextQuestions": [
+        "What payment options are supported?",
+        "How can I contact customer support?"
+      ]
+    },
+    {
+      "id": "security_privacy",
+      "keys": ["safe", "data", "security", "privacy", "encrypted", "hack", "surakshit", "private", "password", "otp"],
+      "source": "Security",
+      "answer": "Aapka personal aur business data encrypted connections aur role-based access controls se surakshit rehta hai. Hum kabhi bhi aapka data third parties ko sell nahi karte.",
+      "nextQuestions": [
+        "Which technology and devices does SalonApp support?",
+        "How can I contact customer support?"
+      ]
+    },
+    {
+      "id": "technology_devices",
+      "keys": ["technology", "tech", "mobile", "android", "ios", "iphone", "app", "download", "browser", "web", "kaise chalega"],
+      "source": "Tech",
+      "answer": "SalonApp modern cloud-backed mobile aur web architecture par bana hai, jo Android, iOS, aur desktop/mobile browsers par fast aur real-time sync ke saath chalta hai.",
+      "nextQuestions": [
+        "Is my personal and business data secure?",
+        "How do I register my salon?"
+      ]
+    },
+    {
+      "id": "support_contact",
+      "keys": ["support", "contact", "human", "help", "email", "call", "baat", "madad", "issue", "problem", "complaint"],
+      "source": "Support",
+      "answer": "Direct team madad ke liye neeche 'Contact Us' par click karein aur apni query submit karein — hamari team jald hi aapse sampark karegi.",
+      "nextQuestions": [
+        "How do customer booking fees (₹5, ₹10, ₹20) work?",
+        "How do I register my salon?"
+      ]
+    }
+  ]
+}
