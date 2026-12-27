@@ -16,9 +16,9 @@
       }
     },
     "welcomeMessage": {
-      "en": "Hi! Browse Top Asked Questions on the left, or ask any question here.",
-      "hi": "नमस्ते! बाईं ओर मुख्य प्रश्न देखें, या यहाँ अपना सवाल पूछें।",
-      "hinglish": "Hi! Left side mein Top Questions dekhein, ya yahan apna sawal poochein."
+      "en": "Hi, I'm SalonAI. Ask me anything about salons.",
+      "hi": "नमस्ते, मैं SalonAI हूँ। सैलून से जुड़ा कुछ भी पूछें।",
+      "hinglish": "Hi, main SalonAI hoon. Salon se related kuch bhi pooch sakte hain."
     },
     "piiNotice": {
       "en": "Avoid sharing phone numbers, OTPs, or payment details in chat.",
