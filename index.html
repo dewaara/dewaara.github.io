@@ -8,7 +8,38 @@
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/font-awesome.css"> 
 </head>
+<!-- SalonApp Admin Handoff Modal -->
+<div id="adminHandoffModal" class="sa-handoff-backdrop" aria-hidden="true">
+  <div class="sa-handoff-card" role="dialog" aria-modal="true" aria-labelledby="saHandoffTitle">
+    <div class="sa-handoff-badge">
+      <i class="fa-solid fa-shield-halved"></i>
+      <span>HTTPS Verified Portal</span>
+    </div>
 
+    <h3 id="saHandoffTitle">Opening SalonApp Admin Dashboard</h3>
+    <p class="sa-handoff-desc">
+      Aapka portfolio tab open rahega. Admin login &amp; partner management alag portal mein khulega:
+    </p>
+
+    <div class="sa-handoff-url">
+      <code>https://admin.salonapp.yourdomain.com</code>
+    </div>
+
+    <div class="sa-handoff-actions">
+      <a id="saGoLoginBtn" href="#" target="_blank" rel="noopener noreferrer" class="sa-btn-primary">
+        Open Admin Login / Register ↗
+      </a>
+      <a id="saGoDemoBtn" href="#" target="_blank" rel="noopener noreferrer" class="sa-btn-secondary">
+        Try Live Demo (No Login)
+      </a>
+    </div>
+
+    <button type="button" id="saCloseHandoffBtn" class="sa-btn-cancel">
+      Stay on Portfolio
+    </button>
+  </div>
+</div>
+  
 <!-- model cardss -->
 <div id="certificateModel" class="certificate-model">
   <div class="certificate-model-content">
