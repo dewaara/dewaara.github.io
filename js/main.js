@@ -1806,5 +1806,50 @@ document.addEventListener('keydown', (e) => {
     setFabOpen(false);
   }
 });
+//dashboard redirect pop layout
+    const ADMIN_BASE_URL = "https://dewaara.github.io/web"; // Apna actual React Admin URL daalein
+    const modal = document.getElementById("adminHandoffModal");
+    const closeBtn = document.getElementById("saCloseHandoffBtn");
+    const loginBtn = document.getElementById("saGoLoginBtn");
+    const demoBtn = document.getElementById("saGoDemoBtn");
+    const urlCode = modal?.querySelector(".sa-handoff-url code");
+
+    if (!modal || !loginBtn || !demoBtn) return;
+
+    const returnUrl = encodeURIComponent(window.location.href);
+    if (urlCode) urlCode.textContent = ADMIN_BASE_URL;
+    loginBtn.href = `${ADMIN_BASE_URL}?returnUrl=${returnUrl}`;
+    demoBtn.href = `${ADMIN_BASE_URL}?demo=true&returnUrl=${returnUrl}`;
+
+    const openHandoff = (mode) => {
+      modal.classList.add("is-open");
+      modal.setAttribute("aria-hidden", "false");
+      (mode === "demo" ? demoBtn : loginBtn).focus();
+    };
+
+    const closeHandoff = () => {
+      modal.classList.remove("is-open");
+      modal.setAttribute("aria-hidden", "true");
+    };
+
+    // Dono buttons (Navbar .btn-admin & Partnership .bp-btn-outline) yahin se handle honge
+    document.querySelectorAll(".btn-admin, .bp-btn-outline, [data-admin-mode]").forEach((el) => {
+      el.addEventListener("click", (e) => {
+        e.preventDefault();
+        openHandoff(el.dataset.adminMode || "login");
+      });
+    });
+
+    closeBtn?.addEventListener("click", closeHandoff);
+    loginBtn.addEventListener("click", closeHandoff);
+    demoBtn.addEventListener("click", closeHandoff);
+
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeHandoff();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal.classList.contains("is-open")) closeHandoff();
+    });
 // ending point
 });
