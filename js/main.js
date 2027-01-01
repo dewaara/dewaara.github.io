@@ -1806,6 +1806,101 @@ document.addEventListener('keydown', (e) => {
     setFabOpen(false);
   }
 });
+// admin dialog box
+(() => {
+  const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.dewaara.salon&pcampaignid=web_share';
 
+  const HANDOFF_CONFIG = {
+    admin: {
+      title: 'SalonApp Admin Portal',
+      subtitle: 'Secure redirect to the dedicated Admin Dashboard.',
+      desc: 'Log in to manage appointments, stylist schedules, billing reports, and live customer queues.',
+      urlLabel: 'https://dewaara.github.io/admin',
+      href: 'https://dewaara.github.io/admin',
+      cta: 'Visit Website',
+      gif: './img/privacy1.gif'
+    },
+    register: {
+      title: 'Register Your Salon on SalonApp',
+      subtitle: 'Continue to the partner onboarding portal.',
+      desc: 'Create your salon profile, upload services and pricing, and start receiving verified online bookings.',
+      urlLabel: 'https://dewaara.github.io/admin',
+      href: 'https://dewaara.github.io/admin',
+      cta: 'Visit Website',
+      gif: './img/privacy1.gif'
+    }
+  };
+
+  // Keep all Download App anchors synced with Google Play Store URL
+  document.querySelectorAll('a.header-download, a.btn-purple-lg, a.store-badge').forEach((el) => {
+    if (el.getAttribute('href') === '#' || !el.getAttribute('href')) {
+      el.setAttribute('href', PLAY_STORE_URL);
+      el.setAttribute('target', '_blank');
+      el.setAttribute('rel', 'noopener noreferrer');
+    }
+  });
+
+  const modal = document.getElementById('handoffModal');
+  const closeBtn = document.getElementById('handoffCloseBtn');
+  const titleEl = document.getElementById('handoffTitle');
+  const subtitleEl = document.getElementById('handoffSubtitle');
+  const descEl = document.getElementById('handoffDesc');
+  const urlLabelEl = document.getElementById('handoffUrlLabel');
+  const visitBtn = document.getElementById('handoffVisitBtn');
+  const gifEl = document.getElementById('handoffGif');
+
+  if (!modal || !visitBtn) return;
+
+  let lastTrigger = null;
+
+  function openHandoff(mode, trigger) {
+    const cfg = HANDOFF_CONFIG[mode] || HANDOFF_CONFIG.admin;
+    lastTrigger = trigger || document.activeElement;
+
+    if (titleEl) titleEl.textContent = cfg.title;
+    if (subtitleEl) subtitleEl.textContent = cfg.subtitle;
+    if (descEl) descEl.textContent = cfg.desc;
+    if (urlLabelEl) urlLabelEl.textContent = cfg.urlLabel;
+    visitBtn.href = cfg.href;
+    visitBtn.querySelector('span').textContent = cfg.cta;
+
+    if (gifEl && cfg.gif) {
+      gifEl.src = cfg.gif;
+    }
+
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    closeBtn?.focus();
+  }
+
+  function closeHandoff() {
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (lastTrigger && typeof lastTrigger.focus === 'function') {
+      lastTrigger.focus();
+    }
+  }
+
+  document.addEventListener('click', (e) => {
+    const trigger = e.target.closest('[data-handoff]');
+    if (!trigger) return;
+    e.preventDefault();
+    openHandoff(trigger.getAttribute('data-handoff'), trigger);
+  });
+
+  closeBtn?.addEventListener('click', closeHandoff);
+
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeHandoff();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+      closeHandoff();
+    }
+  });
+})();
 // ending point
 });
