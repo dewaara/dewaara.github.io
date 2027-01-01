@@ -1812,21 +1812,21 @@ document.addEventListener('keydown', (e) => {
 
   const HANDOFF_CONFIG = {
     admin: {
-      title: 'SalonApp Admin Portal',
-      subtitle: 'Secure redirect to the dedicated Admin Dashboard.',
-      desc: 'Log in to manage appointments, stylist schedules, billing reports, and live customer queues.',
+      title: 'Admin Dashboard',
+      subtitle: 'Dedicated Admin Dashboard.',
+      desc: 'Log in to manage appointments,schedules, billing, and live customer queues.',
       urlLabel: 'https://dewaara.github.io/admin',
       href: 'https://dewaara.github.io/admin',
-      cta: 'Visit Website',
+      cta: 'Launch Portal',
       gif: './img/privacy1.gif'
     },
     register: {
-      title: 'Register Your Salon on SalonApp',
+      title: 'Register Salon',
       subtitle: 'Continue to the partner onboarding portal.',
-      desc: 'Create your salon profile, upload services and pricing, and start receiving verified online bookings.',
+      desc: 'Setup your salon profile, add services and pricing, and start accepting online bookings.',
       urlLabel: 'https://dewaara.github.io/admin',
       href: 'https://dewaara.github.io/admin',
-      cta: 'Visit Website',
+      cta: 'Launch Portal',
       gif: './img/privacy1.gif'
     }
   };
