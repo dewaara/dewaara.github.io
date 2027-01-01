@@ -4600,7 +4600,7 @@ body.dark-theme .a11y-action-btn.is-demo {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 14px;
+  padding: 6px 8px 6px 14px;
   border-radius: 999px;
   font-size: 13px;
   font-weight: 600;
@@ -4608,9 +4608,39 @@ body.dark-theme .a11y-action-btn.is-demo {
   background: var(--brand-soft, #efe6fb);
   border: 1px solid var(--glass-border, #d8c7f2);
   max-width: 100%;
+}
+
+.sa-handoff-url #handoffUrlLabel {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.sa-handoff-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--purple-brand, #5b14a6) 28%, transparent);
+  background: var(--card-bg, #ffffff);
+  color: var(--purple-brand, #5b14a6);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.sa-handoff-copy-btn:hover {
+  background: var(--purple-brand, #5b14a6);
+  color: var(--btn-text, #ffffff);
+}
+
+.sa-handoff-copy-btn.is-copied {
+  background: #16a34a;
+  border-color: #16a34a;
+  color: #ffffff;
 }
 
 .sa-handoff-actions {
