@@ -9,7 +9,6 @@
 <link rel="stylesheet" href="css/font-awesome.css"> 
 </head>
 
-  
 <!-- model cardss -->
 <div id="certificateModel" class="certificate-model">
   <div class="certificate-model-content">
@@ -111,11 +110,70 @@ function openCertificate(file,title){
         closeCertificate();
     }
   });
-
- 
-
 </script>
+<!-- Admin Dialog Box -->
+  <!-- ======================================
+     TRUST-PRESERVING HANDOFF DIALOG
+====================================== -->
+<div class="sa-handoff-backdrop" id="handoffModal" aria-hidden="true">
+  <div
+    class="sa-handoff-dialog"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="handoffTitle"
+    aria-describedby="handoffSubtitle"
+  >
+    <div class="sa-handoff-top">
+      <div class="sa-handoff-lock">
+        <i class="fa-solid fa-lock" aria-hidden="true"></i>
+      </div>
+      <div class="sa-handoff-titles">
+        <h3 id="handoffTitle">SalonApp for Admin Portal</h3>
+        <p id="handoffSubtitle">Secure redirect to your dedicated salon management workspace.</p>
+      </div>
+      <button type="button" class="sa-handoff-close" id="handoffCloseBtn" aria-label="Close dialog">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
 
+    <div class="sa-handoff-body">
+      <p class="sa-handoff-desc" id="handoffDesc">
+        Manage appointments, staff shifts and daily revenue from the official SalonApp web portal.
+      </p>
+
+      <div class="sa-handoff-gif-box">
+        <img
+          src="./img/privacy1.gif"
+          alt="SalonApp Admin Dashboard Preview"
+          id="handoffGif"
+          loading="lazy"
+        />
+      </div>
+    </div>
+
+    <div class="sa-handoff-footer">
+      <div class="sa-handoff-url-wrap">
+        <span class="sa-handoff-url" id="handoffUrlText">
+          <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+          <span id="handoffUrlLabel">https://dewaara.github.io/admin</span>
+        </span>
+      </div>
+
+      <div class="sa-handoff-actions">
+        <a
+          href="https://dewaara.github.io/admin"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="sa-handoff-visit-btn"
+          id="handoffVisitBtn"
+        >
+          <span>Visit Website</span>
+          <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
 <body>
 
 <!-- Sticky Glassmorphism Header -->
@@ -138,7 +196,7 @@ function openCertificate(file,title){
   </nav>
 
   <div class="header-right">
-    <button class="btn-admin" data-admin-mode="login">
+    <button type="button" class="btn-admin" data-handoff="admin">
       <i class="fas fa-lock"></i>
       <span>Admin Login</span>
     </button>
@@ -155,6 +213,12 @@ function openCertificate(file,title){
     </div>
 
     <button class="btn-primary header-download">
+      <a
+  href="https://play.google.com/store/apps/details?id=com.dewaara.salon&pcampaignid=web_share"
+  target="_blank"
+  rel="noopener noreferrer"
+  class="btn-primary header-download"
+>
       <i class="fas fa-download"></i>
       <span>Download App</span>
     </button>
@@ -208,6 +272,12 @@ function openCertificate(file,title){
     <!-- Primary Action Buttons -->
     <div class="action-buttons">
       <button class="btn-purple-lg">
+        <a
+  href="https://play.google.com/store/apps/details?id=com.dewaara.salon&pcampaignid=web_share"
+  target="_blank"
+  rel="noopener noreferrer"
+  class="btn-purple-lg"
+>
         <i class="fas fa-download"></i>
         <div>
           <strong>Download App</strong>
@@ -215,7 +285,7 @@ function openCertificate(file,title){
         </div>
       </button>
 
-      <button class="btn-outline-lg">
+      <button type="button" class="btn-outline-lg" data-handoff="register">
         <i class="fas fa-store"></i>
         <div>
           <strong>Register Your Salon</strong>
@@ -264,6 +334,12 @@ function openCertificate(file,title){
       </div>
       <div class="qr-code-box">
         <div class="qr-code-img-wrapper">
+          <a
+  href="https://play.google.com/store/apps/details?id=com.dewaara.salon&pcampaignid=web_share"
+  target="_blank"
+  rel="noopener noreferrer"
+  class="store-badge"
+>
           <img src="img/qr.png" alt="QR Code" class="qr-img">
         </div>
         <p>Scan QR Code<br>to Download App</p>
@@ -897,7 +973,7 @@ CERTIFICATES & DOCUMENTS SECTION
             </div>
 
             <div class="bp-btn-group">
-              <a href="#register-salon" class="bp-btn-primary">
+              <a href="#register-salon" class="bp-btn-primary" data-handoff="register">
                 <i class="fa-solid fa-store"></i>
                 <span>
                   <strong>Register Your Salon</strong>
@@ -905,7 +981,7 @@ CERTIFICATES & DOCUMENTS SECTION
                 </span>
               </a>
 
-              <a href="#salon-login" class="bp-btn-outline" data-admin-mode="login" role="button">
+              <a href="#salon-login" class="bp-btn-outline" data-handoff="admin">
                 <i class="fa-solid fa-arrow-right-to-bracket"></i>
                 <span>
                   <strong>Admin Dashboard</strong>
