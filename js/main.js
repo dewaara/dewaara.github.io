@@ -1848,11 +1848,60 @@ document.addEventListener('keydown', (e) => {
   const urlLabelEl = document.getElementById('handoffUrlLabel');
   const visitBtn = document.getElementById('handoffVisitBtn');
   const gifEl = document.getElementById('handoffGif');
+  const copyBtn = document.getElementById('handoffCopyBtn');
+  let copyResetTimer = null;
 
   if (!modal || !visitBtn) return;
 
   let lastTrigger = null;
 
+  function resetCopyButton() {
+  if (!copyBtn) return;
+  if (copyResetTimer) {
+    clearTimeout(copyResetTimer);
+    copyResetTimer = null;
+  }
+  copyBtn.classList.remove('is-copied');
+  copyBtn.innerHTML = '<i class="fa-regular fa-copy" aria-hidden="true"></i><span>Copy</span>';
+}
+
+async function copyHandoffUrl() {
+  if (!copyBtn) return;
+  const textToCopy = (visitBtn?.href || urlLabelEl?.textContent || '').trim();
+  if (!textToCopy) return;
+
+  let copied = false;
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(textToCopy);
+      copied = true;
+    }
+  } catch (_) {
+    copied = false;
+  }
+
+  if (!copied) {
+    const temp = document.createElement('textarea');
+    temp.value = textToCopy;
+    temp.setAttribute('readonly', '');
+    temp.style.position = 'fixed';
+    temp.style.opacity = '0';
+    document.body.appendChild(temp);
+    temp.select();
+    copied = document.execCommand('copy');
+    document.body.removeChild(temp);
+  }
+
+  if (copied) {
+    copyBtn.classList.add('is-copied');
+    copyBtn.innerHTML = '<i class="fa-solid fa-check" aria-hidden="true"></i><span>Copied</span>';
+    if (copyResetTimer) clearTimeout(copyResetTimer);
+    copyResetTimer = setTimeout(resetCopyButton, 1800);
+  }
+}
+
+copyBtn?.addEventListener('click', copyHandoffUrl);
+ 
   function openHandoff(mode, trigger) {
     const cfg = HANDOFF_CONFIG[mode] || HANDOFF_CONFIG.admin;
     lastTrigger = trigger || document.activeElement;
@@ -1901,6 +1950,7 @@ document.addEventListener('keydown', (e) => {
       closeHandoff();
     }
   });
+    
 })();
 // ending point
 });
